@@ -18,7 +18,9 @@ const MACHINE_COLS = /espressomaschinen|mahlwerke|eureka|mazzer|969|quickmill|la
 const COFFEE_COLS = /kaffee|espresso-gemahlen|moka|cialde|probier|guglielmo|kremoso|escaffe|ionia|trombetta|messicana/;
 let HANDLES = new Set();
 let KNOWN_COLS = new Set();
-const PAGES_ALL = JSON.parse(read(path.join(SHOPDATA, 'pages-all.json')));
+// Korrektur laut Kunde: Gründung 2011 (nicht 2010)
+const fixYear = (x) => typeof x === 'string' ? x.replace(/seit 2010/gi, m => m.replace('2010', '2011')).replace(/(timeline--label\\?">)2010</g, '$12011<') : Array.isArray(x) ? x.map(fixYear) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, fixYear(v)])) : x;
+const PAGES_ALL = fixYear(JSON.parse(read(path.join(SHOPDATA, 'pages-all.json'))));
 const SMALL_MAP = { 'herkunft_gug': '/blogs/ratgeber/roesterei-guglielmo/', 'herkunft_kre': '/blogs/ratgeber/roesterei-kremoso/', 'herkunft_lamess': '/blogs/ratgeber/roesterei-la-messicana/', 'herkunft_ionia': '/blogs/ratgeber/roesterei-ionia/', 'herkunft_trombetta': '/blogs/ratgeber/roesterei-trombetta/', 'herkunft-esc': '/blogs/ratgeber/roesterei-escaffe/', 'die-rosterei-escaffe': '/blogs/ratgeber/roesterei-escaffe/', 'info_qm': '/collections/maschinen/', 'maschinensets': '/collections/espressomaschinensets/', 'info-lamarzocco': '/collections/lamarzocco/' };
 const textLen = h => String(h || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().length;
 // Seiten aus dem Shop, die es hier noch nicht gibt, werden unter derselben Adresse übernommen
@@ -84,7 +86,7 @@ const PAKETE = ['probierpaket-6x1kg-bohnen', 'wake-up-bestseller-4x1kg-bohnen', 
 const PREORDER = ['lamarzocco-linea-mini-r', '969-coffee-elba-gentile-kipphebel', '969-coffee-elba-gentile', 'quickmill-carola-evo', 'mazzer-mini-g'];
 const TYPE_FIX = { 'Reinigungsmittel': 'Reinigung', 'Ersatzteil': 'Ersatzteile', 'Vakkumbehälter': 'Vakuumbehälter', 'Espressomaschine': 'Espressomaschinen', 'Kaffeemühle': 'Mühlen' };
 const vendor = v => /wake up/i.test(v) ? 'Wake Up' : v === '969 coffee' ? '969.coffee' : /^joe ?frex$/i.test(v) ? 'Joe Frex' : v;
-const PDP = JSON.parse(read(path.join(SHOPDATA, 'pdp.json'))), COLSEO = JSON.parse(read(path.join(SHOPDATA, 'collections-seo.json'))), HOMESEO = JSON.parse(read(path.join(SHOPDATA, 'home.json')));
+const PDP = JSON.parse(read(path.join(SHOPDATA, 'pdp.json'))), COLSEO = JSON.parse(read(path.join(SHOPDATA, 'collections-seo.json'))), HOMESEO = fixYear(JSON.parse(read(path.join(SHOPDATA, 'home.json'))));
 const USP = (Object.values(PDP).find(x => x.usp && x.usp.length) || { usp: [] }).usp;
 function extras(p, base, body) {
   const x = PDP[p.handle] || {};

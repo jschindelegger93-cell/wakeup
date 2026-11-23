@@ -1,7 +1,7 @@
 /* Inhalte: Röstereien, Service-Seiten, FAQ, Ratgeber. Fakten aus dem Shop wakeup-espresso.com (Stand 13.11.2026). */
 window.WU = window.WU || {};
 
-WU.ORG = { name: 'Wake Up Espressomaschinen', street: 'Landstraßer Hauptstraße 105', zip: '1030', city: 'Wien', country: 'AT', phone: '+43 1 9089092', email: 'office@wakeup-espresso.com', since: 2010 };
+WU.ORG = { name: 'Wake Up Espressomaschinen', street: 'Landstraßer Hauptstraße 105', zip: '1030', city: 'Wien', country: 'AT', phone: '+43 1 9089092', email: 'office@wakeup-espresso.com', since: 2011 };
 
 /* Rösterei → Herkunft */
 WU.REGIONS = {
@@ -16,7 +16,7 @@ WU.REGIONS = {
 /* Service-Seiten: [Überschrift, Text] */
 WU.PAGES = {
   'ueber-uns': { title: 'Über uns', shop: 'about-us', intro: 'Säurearme, authentisch italienische Röstungen, abseits des glattgebügelten Mainstream-Geschmacks. Das war von Anfang an unsere Idee.', blocks: [
-    ['Ein Wiener Familienbetrieb', 'Seit 2010 dreht sich bei uns alles um Espresso. Wir importieren die Röstungen ausgewählter italienischer Röstereien direkt und bestellen mehrmals im Jahr frisch nach.'],
+    ['Ein Wiener Familienbetrieb', 'Seit 2011 dreht sich bei uns alles um Espresso. Wir importieren die Röstungen ausgewählter italienischer Röstereien direkt, bis zu 6-mal pro Jahr.'],
     ['Eigene Werkstatt', 'Gründer Mario Sciurti ist selbst Techniker. Jede Maschine wird vor dem Versand bei uns geprüft, und wir warten und reparieren alle Geräte, die bei uns gekauft wurden.'],
     ['Wir verkaufen nur, was wir selbst trinken', 'Zu Hause läuft bei uns derselbe Kaffee wie im Geschäft. Deshalb ist das Sortiment bewusst überschaubar.']] },
   'einschulungen': { title: 'Einschulungen', shop: 'einschulungen', intro: 'Zu jeder Maschine gehört eine ordentliche Einführung in die Welt des Espressos.', blocks: [

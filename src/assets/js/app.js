@@ -85,7 +85,7 @@
     });
     kilos.sort(function (a, b) { return a - b; });
     var free = Math.floor(kilos.length / 6), save = 0;
-    for (var i = 0; i < free; i++) save += kilos[i];
+    if (free) { var ksum = kilos.reduce(function (a, b) { return a + b; }, 0); save = Math.round(ksum / kilos.length * free * 100) / 100; }
     return { sub: sub, count: count, kilos: kilos.length, free: free, save: save, total: sub - save };
   }
   function renderCart() {
@@ -185,7 +185,7 @@
     var slides = [
       '<div><h1>Espresso wie im Italien-Urlaub.</h1><p class="hero-sub">Der Caffè an der Bar in Neapel, der Cappuccino am Hafen in Kalabrien: genau diese Röstungen holen wir direkt aus Italien nach Wien. Such dir fünf Kilo aus, das sechste schenken wir dir.</p>' +
         '<div class="hero-cta"><a class="btn light" href="#/5plus1" data-track="hero_5plus1">Karton zusammenstellen</a><a class="btn line-light" href="#/kaffee" data-track="hero_kaffee">Alle Kaffees ansehen</a></div>' +
-        '<ul class="hero-facts">' + fact('truck', 'Gratis Versand ab € 89') + fact('clock', 'Lieferung in 1–3 Werktagen') + fact('home', 'Wiener Familienbetrieb seit 2010') + '</ul></div>' +
+        '<ul class="hero-facts">' + fact('truck', 'Gratis Versand ab € 89') + fact('clock', 'Lieferung in 1–3 Werktagen') + fact('home', 'Wiener Familienbetrieb seit 2011') + '</ul></div>' +
         '<a class="karton" href="#/5plus1" aria-label="Zum 5+1 Konfigurator" style="text-decoration:none;color:#fff"><div class="karton-top"><span>Dein Karton</span><em>5 bezahlen, 6 bekommen</em></div>' + slotsHtml(top, false) + '</a>',
       pakete.length ? '<div><h2>Probierpakete: mehrere Röstungen auf einmal.</h2><p class="hero-sub">Du weißt noch nicht, welcher Espresso deiner ist? In den Probierpaketen bekommst du mehrere Sorten zu je einem Kilo und findest deinen Favoriten in Ruhe.</p>' +
         '<div class="hero-cta"><a class="btn light" href="' + (WU.COLS && WU.COLS['wake-up-probierpakete'] ? '#/c/wake-up-probierpakete' : '#/kaffee') + '" data-track="hero_pakete">Probierpakete ansehen</a><a class="btn line-light" href="#/finder" data-track="hero_finder">Kaffee-Finder starten</a></div></div>' + pics(pakete, 4) : '',
@@ -203,7 +203,7 @@
       '<li>' + ico('truck') + '<div><b>Gratis Versand ab € 89</b><span>in Österreich, 1–3 Werktage</span></div></li>' +
       '<li>' + ico('tool') + '<div><b>Eigene Werkstatt in Wien</b><span>Jede Maschine vor Versand geprüft</span></div></li>' +
       '<li>' + ico('chat') + '<div><b>Persönliche Einschulung</b><span>Im Store, per Telefon oder Videocall</span></div></li>' +
-      '<li>' + ico('cup') + '<div><b>Frisch aus Italien</b><span>Mehrmals im Jahr nachbestellt</span></div></li></ul></div></section>' + brands() +
+      '<li>' + ico('cup') + '<div><b>Frisch aus Italien</b><span>Direktimport bis zu 6x pro Jahr</span></div></li></ul></div></section>' + brands() +
 
       '<section class="sec cats-sec"><div class="wrap"><div class="cats">' +
       '<a class="cat dark" href="#/kaffee"><img src="' + WU.IMG('Kaffee.png') + '" alt=""><h3>Kaffee</h3><span>' + WU.coffees.length + ' Röstungen in der 1-kg-Packung</span></a>' +
@@ -213,7 +213,7 @@
 
       '<section class="sec band"><div class="wrap split"><div><h2>So funktioniert 5+1</h2><ol class="steps">' +
       '<li><div><b>Fünf Kilo frei wählen</b><span>Alle Kaffees mit 1-kg-Packung, auch gemischt.</span></div></li>' +
-      '<li><div><b>Das sechste Kilo dazulegen</b><span>Du suchst es selbst aus, es kostet nichts.</span></div></li>' +
+      '<li><div><b>Das sechste Kilo hinzufügen</b><span>Du suchst es selbst aus. Der Rabatt entspricht dem Durchschnittspreis deiner sechs Kilo.</span></div></li>' +
       '<li><div><b>Mit einem Klick in den Warenkorb</b><span>Ab € 89 liefern wir versandkostenfrei.</span></div></li></ol>' +
       '<a class="btn" style="margin-top:24px" href="#/5plus1">Karton zusammenstellen</a></div>' +
       '<div><h2>Noch unsicher?</h2><p style="margin-top:10px;color:var(--mut)">Drei kurze Fragen, dann zeigen wir dir die Röstung, die zu deinem Geschmack passt.</p><a class="btn ghost" style="margin-top:20px" href="#/finder">Kaffee-Finder starten</a></div></div></section>' +
@@ -225,8 +225,8 @@
 
       '<section class="sec italia"><div class="wrap"><div class="sec-head"><div><h2>Wohin soll die Reise gehen?</h2><p>Jede Rösterei schmeckt nach ihrer Gegend. Such dir aus, wo dein Espresso heute herkommt.</p></div><a class="link" href="#/roestereien">Alle Röstereien</a></div>' + italyMap() + '</div></section>' +
 
-      '<section class="sec"><div class="wrap split"><div><h2>Ein Familienbetrieb, der selbst schraubt</h2><p style="margin-top:12px;color:#3d2e25">Seit 2010 dreht sich bei uns in Wien alles um Espresso. Gründer Mario Sciurti ist selbst Techniker. Deshalb verkaufen wir nur Maschinen, die wir auch reparieren können und wollen.</p>' +
-      '<ul class="facts">' + fact('tool', 'Maschinenservice für alle bei uns gekauften Geräte') + fact('cup', 'Mühle meist schon voreingestellt') + fact('check', 'Offizieller Vertreter von La San Marco') + '</ul></div>' +
+      '<section class="sec"><div class="wrap split"><div><h2>Ein Familienbetrieb, der selbst schraubt</h2><p style="margin-top:12px;color:#3d2e25">Seit 2011 dreht sich bei uns in Wien alles um Espresso. Gründer Mario Sciurti ist selbst Techniker. Deshalb verkaufen wir nur Maschinen, die wir auch reparieren können und wollen.</p>' +
+      '<ul class="facts">' + fact('tool', 'Maschinenservice für alle bei uns gekauften Geräte') + fact('cup', 'Mühle meist schon voreingestellt') + fact('check', 'Offizieller Vertreter von La San Marco Handhebel Maschinen in Wien') + '</ul></div>' +
       '<div><h2>Häufige Fragen</h2><div style="margin-top:12px">' +
       faq('Ab wann ist der Versand gratis?', 'Ab € 89 Warenwert in Österreich und ab € 150 nach Deutschland.') +
       faq('Wie schnell wird geliefert?', 'Kaffee und Zubehör, die du bis 13 Uhr bestellst, gehen meist am selben Werktag raus. Die Lieferung dauert in der Regel 1–3 Werktage.') +
@@ -275,7 +275,7 @@
   }
   function kaffee() {
     var all = allCoffee(), list = sorted(coffeeList());
-    return head('Kaffee', 'Italienische Kaffeebohnen und Espresso', 'Italienischer Kaffee direkt von sechs Röstereien: dunkel geröstet und säurearm. Ganze Bohnen in 1 kg, 500 g und 250 g, gemahlen für Siebträger und Moka, als Pads und im Probierpaket.', 1) +
+    return head('Kaffee', 'Italienische Kaffeebohnen und Espresso', 'Italienischer Kaffee direkt importiert von sechs ausgewählten Röstereien: Säurearme Mischungen von mittlerer bis dunkler Röstung. Ganze Bohnen, gemahlen für den Siebträger und die Mokkakanne, als E.S.E. Pads und im Probierpaket.', 1) +
       '<div class="wrap" style="padding-bottom:48px"><div class="filters">' + sel('format', 'Format', [['', 'Alle Formate']].concat(FORMATS.map(function (f) { return [f, f]; }))) + sel('vendor', 'Rösterei', [['', 'Alle Röstereien']].concat(vendorsOf(all).map(function (v) { return [v, v]; }))) + sel('sort', 'Sortieren', SORTS.concat([['int', 'Kräftigste zuerst']])) + '</div>' +
       listing(list, all.length, 'Kaffees') + '</div>' + seoText('col-seo', 'kaffee');
   }
@@ -435,13 +435,12 @@
   function savePicks() { store.set('wu_picks', picks.map(function (p) { return p.handle; })); }
   function builderSide() {
     var n = picks.length, sum = picks.reduce(function (s, p) { return s + p.price; }, 0);
-    var sorted = picks.map(function (p) { return p.price; }).sort(function (a, b) { return a - b; });
-    var save = n === 6 ? sorted[0] : 0;
+    var save = n === 6 ? Math.round(sum / 6 * 100) / 100 : 0;
     var status = n === 0 ? 'Wähle deine ersten 5 Kilo' : n < 5 ? 'Noch ' + (5 - n) + ' Kilo wählen' : n === 5 ? 'Jetzt dein Gratis-Kilo wählen' : 'Dein Karton ist komplett';
     return '<div class="karton"><div class="karton-top"><span>Dein Karton</span><em>' + n + ' von 6</em></div>' + slotsHtml(picks, true) + '</div>' +
       '<p class="b-status" aria-live="polite">' + status + '</p><p class="b-sum">Tippe einen Platz an, um ihn wieder zu leeren.</p>' +
       '<div class="b-row"><span>Warenwert</span><span>' + eur(sum) + '</span></div>' +
-      (save ? '<div class="b-row save"><span>1 Kilo gratis</span><span>− ' + eur(save) + '</span></div>' : '') +
+      (save ? '<div class="b-row save"><span>1 Kilo gratis</span><span>− ' + eur(save) + '</span></div><p class="b-note">Das Gratis-Kilo entspricht dem Durchschnittspreis deiner sechs Kaffees (ein Sechstel, also 16,67 % Rabatt).</p>' : '') +
       '<button class="btn light block" data-act="builder-add"' + (n < 6 ? ' disabled' : '') + '>Alle 6 in den Warenkorb</button>';
   }
   function builderGrid() {
@@ -452,12 +451,12 @@
       return '<article class="card' + (c ? ' picked' : '') + '">' + (c ? '<span class="n">' + c + '×</span>' : '') +
         '<div class="card-media"><img src="' + esc(p.img) + '" alt="" loading="lazy" width="400" height="400"></div><div class="card-body"><span class="vendor">' + esc(p.vendor) + '</span><b class="card-title" style="position:static">' + esc(p.title) + '</b>' +
         '<span class="roast">Röstung ' + beans(p.roast) + '</span><span class="price">' + eur(p.price) + ' <small>/ kg</small></span>' +
-        '<button class="btn sm ' + (c ? '' : 'ghost ') + 'pick" data-act="pick" data-h="' + p.handle + '"' + (full ? ' disabled' : '') + '>' + (picks.length === 5 ? 'Als Gratis-Kilo wählen' : 'Dazulegen') + '</button></div></article>';
+        '<button class="btn sm ' + (c ? '' : 'ghost ') + 'pick" data-act="pick" data-h="' + p.handle + '"' + (full ? ' disabled' : '') + '>' + (picks.length === 5 ? 'Als Gratis-Kilo wählen' : 'Hinzufügen') + '</button></div></article>';
     }).join('');
   }
   function builder() {
     var vendors = []; WU.coffees.forEach(function (c) { if (vendors.indexOf(c.vendor) < 0) vendors.push(c.vendor); });
-    return head('5+1 Karton', 'Fünf Kilo wählen, das sechste gratis', 'Leg sechs Kaffees in deinen Karton, quer über alle Röstereien. Bezahlt werden fünf.') +
+    return head('5+1 Karton', 'Fünf Kilo wählen, das sechste gratis', 'Leg sechs Kaffees in deinen Karton, quer über alle Röstereien. Bezahlt werden fünf: Das sechste Kilo ist gratis, der Rabatt entspricht dem Durchschnittspreis deiner sechs Kaffees.') +
       '<div class="wrap"><div class="tools"><button class="tool' + (!filt.bv ? ' on' : '') + '" data-act="b-vendor" data-v="">Alle Röstereien</button>' +
       vendors.map(function (v) { return '<button class="tool' + (filt.bv === v ? ' on' : '') + '" data-act="b-vendor" data-v="' + esc(v) + '">' + esc(v) + '</button>'; }).join('') + '</div>' +
       '<div class="builder"><div class="grid" id="b-grid">' + builderGrid() + '</div><aside class="builder-side" id="b-side">' + builderSide() + '</aside></div></div>';

@@ -922,3 +922,4 @@ a.rate{margin-top:10px;min-height:32px}a.rate span:last-child{text-decoration:un
 #pdp-static .rev-more{margin-top:20px}
 #pdp-static .sec:last-child{padding-bottom:clamp(40px,6vw,72px)}
 .ph-list + .wrap{padding-top:12px}
+.b-note{font-size:.8125rem;line-height:1.45;color:var(--mut);margin:6px 0 12px}
