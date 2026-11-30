@@ -1,0 +1,45 @@
+{%- liquid
+  assign key = product.metafields.custom.brand.value | default: product.vendor | handleize
+  assign r = metaobjects.roesterei[key]
+  if r == blank
+    assign key = product.vendor | handleize
+    assign r = metaobjects.roesterei[key]
+  endif
+-%}
+{%- if r != blank -%}
+<section class="sec">
+  <div class="wrap rs">
+    {%- if r.bild.value != blank -%}{{ r.bild.value | image_url: width: 1000 | image_tag: class: 'rs-img', alt: r.name.value, loading: 'lazy', widths: '500,800,1000', sizes: '(min-width:900px) 45vw, 100vw' }}{%- endif -%}
+    <div>
+      <div class="rs-head">
+        {%- if r.logo.value != blank -%}{{ r.logo.value | image_url: width: 240 | image_tag: alt: '', loading: 'lazy', width: 120, height: 120 }}{%- endif -%}
+        <div><p class="eye">{{ section.settings.eye | escape }}</p><h2>{{ r.name.value | escape }}</h2>{%- if r.claim.value != blank -%}<p class="rs-claim">{{ r.claim.value | escape }}</p>{%- endif -%}</div>
+      </div>
+      <dl class="rs-facts">
+        {%- if r.region.value != blank -%}<div><dt>{{ section.settings.region_label | escape }}</dt><dd>{{ r.region.value | escape }}</dd></div>{%- endif -%}
+        {%- if r.gegruendet.value != blank -%}<div><dt>{{ section.settings.founded_label | escape }}</dt><dd>{{ r.gegruendet.value }}</dd></div>{%- endif -%}
+      </dl>
+      {%- if r.geschichte.value != blank -%}<div class="rich">{{ r.geschichte | metafield_tag }}</div>{%- endif -%}
+      <p class="rs-links">
+        {%- if r.kollektion.value != blank -%}<a class="btn ghost sm" href="{{ r.kollektion.value.url }}">{{ section.settings.collection_label | replace: '[name]', r.name.value | escape }}</a>{%- endif -%}
+        {%- if r.website.value != blank and section.settings.show_website -%}<a class="btn ghost sm" href="{{ r.website.value }}" rel="noopener">{{ section.settings.website_label | escape }}</a>{%- endif -%}
+      </p>
+    </div>
+  </div>
+</section>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Rösterei (Metaobjekt)",
+  "settings": [
+    { "type": "paragraph", "content": "Zeigt das Metaobjekt „Rösterei“ zur Marke des Produkts. Zuordnung über den Hersteller." },
+    { "type": "text", "id": "eye", "label": "Kleine Überschrift", "default": "Die Rösterei" },
+    { "type": "text", "id": "region_label", "label": "Bezeichnung Region", "default": "Region" },
+    { "type": "text", "id": "founded_label", "label": "Bezeichnung Gründung", "default": "Gegründet" },
+    { "type": "text", "id": "collection_label", "label": "Button Kollektion", "default": "Alle Kaffees von [name]", "info": "[name] wird durch den Namen der Rösterei ersetzt." },
+    { "type": "checkbox", "id": "show_website", "label": "Link zur Website zeigen", "default": false },
+    { "type": "text", "id": "website_label", "label": "Button Website", "default": "Zur Website" }
+  ],
+  "presets": [ { "name": "Rösterei (Metaobjekt)" } ]
+}
+{% endschema %}

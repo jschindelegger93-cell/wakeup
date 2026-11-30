@@ -955,3 +955,10 @@ form.filters{margin:0 0 0}
 .recs:not(.has){display:none}
 .builder-side .b-note{color:rgba(255,255,255,.75)}
 [data-b-card][hidden]{display:none}
+/* Striche überall gleich: 5 Stufen je 40 px, 10 Stufen je 18 px, gleiche Gesamtlänge */
+.seg,.kd-bar{display:inline-flex;gap:4px;flex:none}
+.seg i,.kd-bar i{flex:none;width:40px;max-width:none;height:3px;background:#d8cdc3}
+.seg i.on,.kd-bar i.on{background:var(--espresso)}
+.seg.seg10 i{width:18px}
+.srow{grid-template-columns:minmax(110px,38%) minmax(0,1fr) auto}
+@media (max-width:420px){.seg i,.kd-bar i{width:30px}.seg.seg10 i{width:13px}}

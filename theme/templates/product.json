@@ -193,10 +193,15 @@
         "i4"
       ],
       "settings": {}
+    },
+    "roaster": {
+      "type": "wu-roaster",
+      "settings": {}
     }
   },
   "order": [
     "main",
+    "roaster",
     "usp",
     "reviews",
     "recs",

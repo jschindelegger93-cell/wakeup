@@ -105,9 +105,9 @@
     <h2>{{ section.settings.details_heading | default: product.title | escape }}</h2>
     {%- if mf.saeure.value or mf.koerper.value or mf.intensitaet.value -%}
     <dl class="kd-rows">
-      {%- if mf.saeure.value -%}<div><dt>{{ 'product.acid' | t }}</dt><dd><span class="kd-bar" role="img" aria-label="{{ mf.saeure.value }} / 5">{%- for i in (1..5) -%}<i{% if i <= mf.saeure.value %} class="on"{% endif %}></i>{%- endfor -%}</span></dd></div>{%- endif -%}
-      {%- if mf.koerper.value -%}<div><dt>{{ 'product.body' | t }}</dt><dd><span class="kd-bar" role="img" aria-label="{{ mf.koerper.value }} / 5">{%- for i in (1..5) -%}<i{% if i <= mf.koerper.value %} class="on"{% endif %}></i>{%- endfor -%}</span></dd></div>{%- endif -%}
-      {%- if mf.intensitaet.value -%}<div><dt>{{ 'product.intensity' | t }}</dt><dd><em>{{ mf.intensitaet.value }} / 10</em></dd></div>{%- endif -%}
+      {%- if mf.saeure.value -%}<div><dt>{{ 'product.acid' | t }}</dt><dd><span class="seg" role="img" aria-label="{{ mf.saeure.value }} / 5">{%- for i in (1..5) -%}<i{% if i <= mf.saeure.value %} class="on"{% endif %}></i>{%- endfor -%}</span></dd></div>{%- endif -%}
+      {%- if mf.koerper.value -%}<div><dt>{{ 'product.body' | t }}</dt><dd><span class="seg" role="img" aria-label="{{ mf.koerper.value }} / 5">{%- for i in (1..5) -%}<i{% if i <= mf.koerper.value %} class="on"{% endif %}></i>{%- endfor -%}</span></dd></div>{%- endif -%}
+      {%- if mf.intensitaet.value -%}<div><dt>{{ 'product.intensity' | t }}</dt><dd><span class="seg seg10" role="img" aria-label="{{ mf.intensitaet.value }} / 10">{%- for i in (1..10) -%}<i{% if i <= mf.intensitaet.value %} class="on"{% endif %}></i>{%- endfor -%}</span></dd></div>{%- endif -%}
     </dl>
     {%- endif -%}
     <div class="rich kd-desc">{{ product.description }}</div>
