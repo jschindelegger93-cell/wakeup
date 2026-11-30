@@ -1,0 +1,20 @@
+{%- assign words = article.content | strip_html | split: ' ' | size -%}
+{%- assign mins = words | divided_by: 200 | at_least: 1 -%}
+<div class="wrap page-head">{%- assign crumb = section.settings.crumb | default: blog.title -%}{% render 'wu-crumbs', mid_title: crumb, mid_url: blog.url, last: article.title %}<h1>{{ article.title }}</h1>
+{%- if article.excerpt != blank -%}<p>{{ article.excerpt | strip_html }}</p>{%- endif -%}
+<p class="byline">{{ 'blog.by' | t: author: shop.name }} · <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{{ article.published_at | date: '%d.%m.%Y' }}</time> · {{ mins }} Min.</p></div>
+<div class="wrap with-aside">
+  <article>
+    {%- if article.image -%}{{ article.image | image_url: width: 1400 | image_tag: alt: article.image.alt, class: 'lead-img', loading: 'eager', widths: '600,900,1400', sizes: '(min-width:900px) 760px, 100vw' }}{%- endif -%}
+    <nav class="toc" id="toc" aria-label="{{ section.settings.toc_title | escape }}" data-toc data-title="{{ section.settings.toc_title | escape }}" hidden></nav>
+    <div class="rich prose" data-prose>{{ article.content }}</div>
+    <p style="margin-top:32px"><a class="btn ghost sm" href="{{ blog.url }}">{{ 'blog.all' | t }}</a></p>
+  </article>
+</div>
+{%- if section.settings.collection != blank -%}
+<section class="sec band"><div class="wrap"><div class="sec-head"><div><h2>{{ section.settings.products_heading | escape }}</h2></div><a class="link" href="{{ section.settings.collection.url }}">{{ section.settings.collection.title }}</a></div><div class="rail">{%- for product in section.settings.collection.products limit: 8 -%}{% render 'wu-card', product: product %}{%- endfor -%}</div></div></section>
+{%- endif -%}
+<script type="application/ld+json">{{ article | structured_data }}</script>
+{% schema %}
+{ "name": "Ratgeber Artikel", "settings": [ { "type": "text", "id": "crumb", "label": "Name in der Brotkrumen-Zeile", "default": "Ratgeber" }, { "type": "text", "id": "toc_title", "label": "Titel Inhaltsverzeichnis", "default": "Inhalt" }, { "type": "text", "id": "products_heading", "label": "Überschrift Produkte", "default": "Passend dazu" }, { "type": "collection", "id": "collection", "label": "Produkte aus Kollektion" } ] }
+{% endschema %}

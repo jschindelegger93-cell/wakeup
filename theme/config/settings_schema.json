@@ -18,6 +18,6 @@
     { "type": "url", "id": "instagram", "label": "Instagram" }
   ] },
   { "name": "SEO", "settings": [
-    { "type": "checkbox", "id": "seo_placeholder", "label": "SEO-Platzhalter anzeigen, solange kein Text gepflegt ist", "info": "Vor dem Veröffentlichen ausschalten.", "default": true }
+    { "type": "checkbox", "id": "seo_placeholder", "label": "SEO-Platzhalter anzeigen, solange kein Text gepflegt ist", "info": "Nur zum Planen einschalten. Für Besucher ausgeschaltet lassen.", "default": false }
   ] }
 ]

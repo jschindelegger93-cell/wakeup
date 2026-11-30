@@ -363,6 +363,6 @@ write(path.join(OUT, 'robots.txt'), PREVIEW ? 'User-agent: *\nDisallow: /\n' : '
   write(path.join(ROOT, 'docs', 'adressen-shopify-vorschau.csv'), csv.join('\n') + '\n');
   console.log('Shop-Sitemap:', SM.length, 'Adressen |', csv.filter(l => /;gleich$/.test(l)).length, 'gleich |', csv.filter(l => /301$/.test(l)).length, 'weitergeleitet | offen:', open.length, open.join(' ')); }
 // Theme-Paket für den Shopify-Import mit ausliefern (nur solange der Import läuft)
-{ const tp = path.join(ROOT, 'theme-package'); if (fs.existsSync(tp)) fs.readdirSync(tp).filter(f => /\.zip$/.test(f)).forEach(f => fs.copyFileSync(path.join(tp, f), path.join(OUT, f))); }
+{ const tp = path.join(ROOT, 'theme-package'); if (fs.existsSync(tp)) fs.readdirSync(tp).forEach(f => { if (fs.statSync(path.join(tp, f)).isFile()) fs.copyFileSync(path.join(tp, f), path.join(OUT, f)); }); }
 if (PREVIEW) write(path.join(OUT, '_headers'), '/*\n  X-Robots-Tag: noindex, nofollow\n  X-Content-Type-Options: nosniff\n/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n');
 console.log('Seiten:', sitemap.length, '| Produkte:', coffees.length + others.length, '| Beschreibungen:', Object.keys(BODY).length, '| Shop-Seiten:', Object.keys(SC.pages).filter(k => SC.pages[k].html).length, '| Shop-Beiträge:', Object.keys(SC.guides).filter(k => SC.guides[k]).length, '| FAQ:', FAQ_SHOP.reduce((n, g) => n + g[1].length, 0));

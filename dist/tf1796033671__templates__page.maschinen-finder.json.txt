@@ -1,0 +1,54 @@
+{
+  "sections": {
+    "main": {
+      "type": "wu-finder",
+      "blocks": {
+        "hebel": {
+          "type": "machine",
+          "settings": {
+            "key": "hebel",
+            "product": "la-san-marco-20-20-leva"
+          }
+        },
+        "ek": {
+          "type": "machine",
+          "settings": {
+            "key": "einkreiser",
+            "product": "969-coffee-elba-mini-lux"
+          }
+        },
+        "zk": {
+          "type": "machine",
+          "settings": {
+            "key": "zweikreiser",
+            "product": "elba-quattro"
+          }
+        },
+        "db": {
+          "type": "machine",
+          "settings": {
+            "key": "dualboiler",
+            "product": "lamarzocco-linea-mini-r"
+          }
+        }
+      },
+      "block_order": [
+        "hebel",
+        "ek",
+        "zk",
+        "db"
+      ],
+      "settings": {
+        "kind": "maschine",
+        "heading": "Welche Maschine passt zu dir?",
+        "text": "Zwei Fragen, eine Empfehlung. Danach beraten wir dich gern persönlich.",
+        "other_label": "Du suchst einen Kaffee? Zum Kaffee-Finder",
+        "other_link": "/pages/kaffee-finder",
+        "contact_link": "/pages/contact"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

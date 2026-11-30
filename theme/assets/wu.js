@@ -116,5 +116,11 @@
   /* Empfehlungen nachladen */
   (function () { var box = $('[data-recs]'); if (!box) return; if (box.children.length) { box.classList.add('has'); return; } fetch(box.getAttribute('data-url')).then(function (r) { return r.text(); }).then(function (h) { var d = doc.createElement('div'); d.innerHTML = h; var n = d.querySelector('[data-recs]'); if (n && n.children.length) { box.innerHTML = n.innerHTML; box.classList.add('has'); } }).catch(function () {}); })();
 
+  /* Inhaltsverzeichnis im Ratgeber: ab drei Zwischenüberschriften */
+  (function () { var nav = $('[data-toc]'), prose = $('[data-prose]'); if (!nav || !prose) return; var hs = $$('h2', prose); if (hs.length < 3) return;
+    var h = '<b>' + esc(nav.getAttribute('data-title')) + '</b><ol>';
+    hs.forEach(function (x, i) { if (!x.id) x.id = 'abschnitt-' + (i + 1); h += '<li><a href="#' + x.id + '">' + esc(x.textContent) + '</a></li>'; });
+    nav.innerHTML = h + '</ol>'; nav.hidden = false; })();
+
   if (cartCount) getCart().catch(function () {});
 })();

@@ -12,6 +12,7 @@
     </a>
     <nav class="nav" aria-label="Hauptnavigation">
       {%- for link in menu.links -%}<a href="{{ link.url }}"{% if link.active or link.child_active %} aria-current="page"{% endif %}>{{ link.title }}</a>{%- endfor -%}
+      {%- for block in section.blocks -%}<a href="{{ block.settings.link }}" {{ block.shopify_attributes }}>{{ block.settings.title | escape }}</a>{%- endfor -%}
     </nav>
     <a class="cart-btn head-search" href="{{ routes.search_url }}" aria-label="{{ 'general.search' | t }}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></a>
     <button class="cart-btn" type="button" data-cart-open aria-label="{{ 'cart.open' | t }}"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b id="cart-count">{{ cart.item_count }}</b></button>
@@ -57,6 +58,9 @@
           <a class="mrow" href="{{ link.url }}">{{ inner }}<span class="mchev go" aria-hidden="true"></span></a>
         {%- endif -%}
       {%- endfor -%}
+      {%- for block in section.blocks -%}
+        <a class="mrow" href="{{ block.settings.link }}"><span class="mth">{%- if block.settings.image != blank -%}{{ block.settings.image | image_url: width: 240 | image_tag: loading: 'lazy', alt: '', width: 72, height: 72 }}{%- endif -%}</span><span class="mtx"><b>{{ block.settings.title | escape }}</b><small>{{ block.settings.text | escape }}</small></span><span class="mchev go" aria-hidden="true"></span></a>
+      {%- endfor -%}
       {%- for link in extra.links -%}
         <a class="mrow" href="{{ link.url }}"><span class="mtx" style="padding:12px 4px"><b>{{ link.title }}</b></span><span class="mchev go" aria-hidden="true"></span></a>
       {%- endfor -%}
@@ -84,6 +88,7 @@
     { "type": "text", "id": "promo_text", "label": "Aktionsstreifen Text", "default": "5 Kilo kaufen, 1 Kilo gratis" },
     { "type": "url", "id": "promo_link", "label": "Aktionsstreifen Link" },
     { "type": "text", "id": "contact_title", "label": "Kontaktblock Titel", "default": "Persönlich für dich da" }
-  ]
+  ],
+  "blocks": [ { "type": "link", "name": "Zusatzlink", "settings": [ { "type": "text", "id": "title", "label": "Titel", "default": "Ratgeber" }, { "type": "text", "id": "text", "label": "Kurztext (mobil)" }, { "type": "url", "id": "link", "label": "Link" }, { "type": "image_picker", "id": "image", "label": "Bild (mobil)" } ] } ]
 }
 {% endschema %}

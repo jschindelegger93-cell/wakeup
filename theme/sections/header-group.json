@@ -2,13 +2,92 @@
   "type": "header",
   "name": "Kopfbereich",
   "sections": {
-    "announcement": { "type": "wu-announcement", "blocks": {
-      "m1": { "type": "message", "settings": { "text": "Gratis Versand ab € 89", "icon": "truck" } },
-      "m2": { "type": "message", "settings": { "text": "5+1 Kilo auf alle Kaffees", "icon": "box" } },
-      "m3": { "type": "message", "settings": { "text": "Einschulungen im Store", "icon": "cup", "link": "shopify://pages/einschulungen" } },
-      "m4": { "type": "message", "settings": { "text": "Lieferung in 1–3 Werktagen", "icon": "clock" } }
-    }, "block_order": ["m1", "m2", "m3", "m4"], "settings": {} },
-    "header": { "type": "wu-header", "settings": { "menu": "neues-menu-2-3", "menu_extra": "secondary-men-punkte", "hero_link": "shopify://collections/espresso-kaffee", "hero_image": "shopify://shop_images/Kaffee.png" } }
+    "announcement": {
+      "type": "wu-announcement",
+      "blocks": {
+        "m1": {
+          "type": "message",
+          "settings": {
+            "text": "Gratis Versand ab € 89",
+            "icon": "truck"
+          }
+        },
+        "m2": {
+          "type": "message",
+          "settings": {
+            "text": "5+1 Kilo auf alle Kaffees",
+            "icon": "box",
+            "link": "/pages/5plus1"
+          }
+        },
+        "m3": {
+          "type": "message",
+          "settings": {
+            "text": "Einschulungen im Store",
+            "icon": "cup",
+            "link": "shopify://pages/einschulungen"
+          }
+        },
+        "m4": {
+          "type": "message",
+          "settings": {
+            "text": "Lieferung in 1–3 Werktagen",
+            "icon": "clock"
+          }
+        }
+      },
+      "block_order": [
+        "m1",
+        "m2",
+        "m3",
+        "m4"
+      ],
+      "settings": {}
+    },
+    "header": {
+      "type": "wu-header",
+      "settings": {
+        "menu": "neues-menu-2-3",
+        "menu_extra": "secondary-men-punkte",
+        "hero_link": "shopify://collections/espresso-kaffee",
+        "hero_image": "shopify://shop_images/Kaffee.png",
+        "promo_link": "/pages/5plus1"
+      },
+      "blocks": {
+        "karton": {
+          "type": "link",
+          "settings": {
+            "title": "5+1 Karton",
+            "text": "5 Kilo kaufen, 1 Kilo gratis",
+            "link": "/pages/5plus1"
+          }
+        },
+        "finder": {
+          "type": "link",
+          "settings": {
+            "title": "Finder",
+            "text": "In drei Fragen zu deinem Kaffee",
+            "link": "/pages/kaffee-finder"
+          }
+        },
+        "ratgeber": {
+          "type": "link",
+          "settings": {
+            "title": "Ratgeber",
+            "text": "Wissen rund um Kaffee und Maschinen",
+            "link": "/blogs/news"
+          }
+        }
+      },
+      "block_order": [
+        "karton",
+        "finder",
+        "ratgeber"
+      ]
+    }
   },
-  "order": ["announcement", "header"]
+  "order": [
+    "announcement",
+    "header"
+  ]
 }

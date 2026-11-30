@@ -10,7 +10,7 @@
             "heading": "Espresso wie im Italien-Urlaub.",
             "text": "Der Caffè an der Bar in Neapel, der Cappuccino am Hafen in Kalabrien: genau diese Röstungen holen wir direkt aus Italien nach Wien. Such dir fünf Kilo aus, das sechste schenken wir dir.",
             "btn1": "Karton zusammenstellen",
-            "link1": "/collections/espresso-kaffee-bohnen",
+            "link1": "/pages/5plus1",
             "btn2": "Alle Kaffees ansehen",
             "link2": "/collections/espresso-kaffee",
             "fact1": "Gratis Versand ab € 89",
@@ -29,7 +29,7 @@
             "btn1": "Probierpakete ansehen",
             "link1": "/collections/wake-up-probierpakete",
             "btn2": "Kaffee-Finder starten",
-            "link2": "/collections/probiersets",
+            "link2": "/pages/kaffee-finder",
             "visual": "products",
             "collection": "wake-up-probierpakete"
           }
@@ -43,7 +43,7 @@
             "btn1": "Maschinen ansehen",
             "link1": "/collections/alle-espressomaschinen",
             "btn2": "Maschinen-Finder",
-            "link2": "/collections/alle-espressomaschinen",
+            "link2": "/pages/maschinen-finder",
             "visual": "products",
             "collection": "alle-espressomaschinen"
           }
@@ -255,11 +255,11 @@
       "settings": {
         "heading": "So funktioniert 5+1",
         "btn": "Karton zusammenstellen",
-        "link": "/collections/espresso-kaffee-bohnen",
+        "link": "/pages/5plus1",
         "heading2": "Noch unsicher?",
         "text2": "Drei kurze Fragen, dann zeigen wir dir die Röstung, die zu deinem Geschmack passt.",
         "btn2": "Kaffee-Finder starten",
-        "link2": "/collections/probiersets"
+        "link2": "/pages/kaffee-finder"
       }
     },
     "pakete": {

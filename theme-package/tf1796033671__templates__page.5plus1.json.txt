@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "wu-builder",
+      "settings": {
+        "collection": "espresso-kaffee-bohnen"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

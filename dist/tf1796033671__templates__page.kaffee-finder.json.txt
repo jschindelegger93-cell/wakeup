@@ -1,0 +1,18 @@
+{
+  "sections": {
+    "main": {
+      "type": "wu-finder",
+      "settings": {
+        "kind": "kaffee",
+        "collection": "espresso-kaffee-bohnen",
+        "other_label": "Du suchst eine Maschine? Zum Maschinen-Finder",
+        "other_link": "/pages/maschinen-finder",
+        "builder_link": "/pages/5plus1",
+        "contact_link": "/pages/contact"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
