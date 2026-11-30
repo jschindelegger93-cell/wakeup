@@ -1,0 +1,19 @@
+<div class="wrap page-head">{% render 'wu-crumbs', last: page.title %}<h1>{{ page.title }}</h1></div>
+<div class="wrap" style="padding-bottom:64px"><div class="rich page-body">{{ page.content }}</div>
+{%- if section.settings.form -%}
+  {%- form 'contact', class: 'contact-form' -%}
+    {%- if form.posted_successfully? -%}<p class="news-msg" role="status">{{ 'contact.success' | t }}</p>{%- endif -%}
+    {%- if form.errors -%}<div role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+    <div style="display:grid;gap:14px;max-width:560px;margin-top:28px">
+      <label><span>{{ 'contact.name' | t }}</span><input type="text" name="contact[name]" autocomplete="name" value="{{ form.name }}" style="width:100%;padding:12px;border:1px solid var(--line)"></label>
+      <label><span>{{ 'contact.email' | t }}</span><input type="email" name="contact[email]" autocomplete="email" required value="{{ form.email }}" style="width:100%;padding:12px;border:1px solid var(--line)"></label>
+      <label><span>{{ 'contact.phone' | t }}</span><input type="tel" name="contact[phone]" autocomplete="tel" value="{{ form.phone }}" style="width:100%;padding:12px;border:1px solid var(--line)"></label>
+      <label><span>{{ 'contact.message' | t }}</span><textarea name="contact[body]" rows="6" required style="width:100%;padding:12px;border:1px solid var(--line)">{{ form.body }}</textarea></label>
+      <button class="btn" type="submit">{{ 'contact.send' | t }}</button>
+    </div>
+  {%- endform -%}
+{%- endif -%}
+</div>
+{% schema %}
+{ "name": "Seite", "settings": [ { "type": "checkbox", "id": "form", "label": "Kontaktformular anzeigen", "default": false } ] }
+{% endschema %}

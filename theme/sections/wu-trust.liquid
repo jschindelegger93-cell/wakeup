@@ -1,0 +1,20 @@
+<section class="{% if section.settings.style == 'usp' %}usp-band{% else %}trust{% endif %}">
+  <div class="wrap">
+    <ul{% if section.settings.style == 'usp' %} class="usp"{% endif %}>
+      {%- for block in section.blocks -%}
+        <li {{ block.shopify_attributes }}>{% render 'wu-icon', name: block.settings.icon %}<div><b>{{ block.settings.title | escape }}</b><span>{{ block.settings.text | escape }}</span></div></li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Vorteile",
+  "settings": [ { "type": "select", "id": "style", "label": "Stil", "default": "trust", "options": [ { "value": "trust", "label": "Band Startseite" }, { "value": "usp", "label": "Band Produktseite" } ] } ],
+  "blocks": [ { "type": "item", "name": "Vorteil", "settings": [
+    { "type": "select", "id": "icon", "label": "Icon", "default": "truck", "options": [ { "value": "truck", "label": "Lkw" }, { "value": "box", "label": "Karton" }, { "value": "cup", "label": "Tasse" }, { "value": "clock", "label": "Uhr" }, { "value": "home", "label": "Haus" }, { "value": "tool", "label": "Werkzeug" }, { "value": "check", "label": "Haken" }, { "value": "pin", "label": "Ort" }, { "value": "chat", "label": "Sprechblase" }, { "value": "card", "label": "Karte" } ] },
+    { "type": "text", "id": "title", "label": "Titel", "default": "Gratis Versand ab € 89" },
+    { "type": "text", "id": "text", "label": "Text" } ] } ],
+  "presets": [ { "name": "Vorteile", "blocks": [ { "type": "item" }, { "type": "item" }, { "type": "item" } ] } ]
+}
+{% endschema %}

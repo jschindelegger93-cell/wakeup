@@ -1,0 +1,35 @@
+{%- liquid
+  assign text = section.settings.text
+  assign name = shop.name
+  assign heading = section.settings.heading
+  if request.page_type == 'product'
+    assign name = product.title
+    if product.metafields.custom.seo_text.value != blank
+      assign text = product.metafields.custom.seo_text | metafield_tag
+    endif
+    if heading == blank
+      assign heading = 'seo.more_about' | t: name: name
+    endif
+  elsif request.page_type == 'collection'
+    assign name = collection.title
+    if collection.metafields.custom.seo_text.value != blank
+      assign text = collection.metafields.custom.seo_text | metafield_tag
+    endif
+    if heading == blank
+      assign know = 'collection.know' | t
+      assign heading = collection.title | append: ': ' | append: know
+    endif
+  endif
+-%}
+{% render 'wu-seo-slot', text: text, heading: heading, name: name, show_placeholder: settings.seo_placeholder %}
+{% schema %}
+{
+  "name": "SEO-Text (Platzhalter)",
+  "settings": [
+    { "type": "paragraph", "content": "Auf Produkt- und Kollektionsseiten kommt der Text aus dem Metafeld custom.seo_text. Ist es leer, gilt der Text hier." },
+    { "type": "text", "id": "heading", "label": "Überschrift" },
+    { "type": "richtext", "id": "text", "label": "Text" }
+  ],
+  "presets": [ { "name": "SEO-Text (Platzhalter)" } ]
+}
+{% endschema %}

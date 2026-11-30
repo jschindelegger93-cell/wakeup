@@ -1,0 +1,45 @@
+{%- comment -%}Produktkarte. Aufruf: render 'wu-card', product: product{%- endcomment -%}
+{%- liquid
+  assign v = product.selected_or_first_available_variant
+  assign rating = product.metafields.reviews.rating.value
+  assign rcount = product.metafields.reviews.rating_count.value
+  assign roast = product.metafields.custom.roestung.value
+  assign notes = product.metafields.custom.aromen.value | newline_to_br | split: '<br />'
+  assign label = product.metafields.custom.product_label_1.value
+  assign hov = product.images[1]
+  assign quick = false
+  if product.available and product.price < 50000
+    assign quick = true
+  endif
+-%}
+<article class="card">
+  {%- if product.compare_at_price > product.price -%}<span class="badge">{{ 'product.save' | t }} {{ product.compare_at_price | minus: product.price | money }}</span>{%- endif -%}
+  <a class="card-media{% if hov %} has-hov{% endif %}" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+    {%- if product.featured_image -%}
+      {{ product.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', alt: '', widths: '300,400,600', sizes: '(min-width:900px) 25vw, 50vw' }}
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag }}
+    {%- endif -%}
+    {%- if hov -%}{{ hov | image_url: width: 600 | image_tag: loading: 'lazy', alt: '', class: 'hov', widths: '300,400,600', sizes: '(min-width:900px) 25vw, 50vw' }}{%- endif -%}
+  </a>
+  <div class="card-body">
+    <span class="vendor">{{ product.vendor }}</span>
+    <a class="card-title" href="{{ product.url }}">{{ product.title }}</a>
+    {%- if rating and rcount > 0 -%}
+      <span class="rate"><span class="stars" style="--v:{{ rating.rating }}" role="img" aria-label="{{ rating.rating }} / 5">★★★★★</span><span>{{ rating.rating | round: 1 | replace: '.', ',' }} ({{ rcount }})</span></span>
+    {%- endif -%}
+    {%- if roast -%}
+      <span class="roast">{{ 'product.roast' | t }} <span class="beans" aria-label="{{ roast }} / 5">{%- for i in (1..5) -%}<i{% if i <= roast %} class="on"{% endif %}></i>{%- endfor -%}</span></span>
+    {%- endif -%}
+    {%- if notes.size > 0 and notes.first != blank -%}<span class="notes">{{ notes | join: ' · ' | strip_newlines | escape }}</span>{%- endif -%}
+    {%- if label != blank -%}<span class="tags"><i>{{ label | escape }}</i></span>{%- endif -%}
+    <div class="card-buy">
+      <span class="price">{%- if product.compare_at_price > product.price -%}<del>{{ product.compare_at_price | money }}</del>{%- endif -%}{{ product.price | money }}{%- if product.type == 'Kaffee' and v.title contains '1000' %} <small>/ kg</small>{% endif -%}</span>
+      {%- if quick -%}
+        <button class="btn sm ghost quick" type="button" data-add="{{ v.id }}" aria-label="{{ product.title | escape }}: {{ 'product.add' | t }}"><span>{{ 'product.add' | t }}</span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></button>
+      {%- else -%}
+        <a class="btn sm ghost quick" href="{{ product.url }}" aria-label="{{ product.title | escape }}: {{ 'product.view' | t }}"><span>{{ 'product.view' | t }}</span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      {%- endif -%}
+    </div>
+  </div>
+</article>

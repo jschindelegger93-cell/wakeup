@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "wu-main-page",
+      "settings": {
+        "form": false
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

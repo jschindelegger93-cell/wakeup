@@ -1,0 +1,5 @@
+{%- comment -%}Brotkrumen mit BreadcrumbList. Aufruf: render 'wu-crumbs', mid_title, mid_url, last{%- endcomment -%}
+<p class="crumbs"><a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a>{% if mid_title != blank %} / <a href="{{ mid_url }}">{{ mid_title | escape }}</a>{% endif %}{% if last != blank %} / {{ last | escape }}{% endif %}</p>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":{{ 'general.home' | t | json }},"item":{{ shop.url | json }}}{% if mid_title != blank %},{"@type":"ListItem","position":2,"name":{{ mid_title | json }},"item":{{ shop.url | append: mid_url | json }}}{% endif %}{% if last != blank %},{"@type":"ListItem","position":{% if mid_title != blank %}3{% else %}2{% endif %},"name":{{ last | json }},"item":{{ canonical_url | json }}}{% endif %}]}
+</script>

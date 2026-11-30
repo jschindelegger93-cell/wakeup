@@ -1,0 +1,11 @@
+<div class="wrap page-head ph-list"><h1>{{ page_title }}</h1></div>
+<div class="wrap" style="padding-bottom:64px"><div class="cats">
+  {%- for collection in collections -%}
+    {%- unless collection.handle == 'frontpage' or collection.all_products_count == 0 -%}
+    <a class="cat" href="{{ collection.url }}">{%- assign cimg = collection.featured_image | default: collection.products.first.featured_image -%}{%- if cimg -%}{{ cimg | image_url: width: 800 | image_tag: alt: '', loading: 'lazy' }}{%- endif -%}<h3>{{ collection.title }}</h3><span>{{ 'collection.count_other' | t: count: collection.all_products_count }}</span></a>
+    {%- endunless -%}
+  {%- endfor -%}
+</div></div>
+{% schema %}
+{ "name": "Alle Kollektionen" }
+{% endschema %}

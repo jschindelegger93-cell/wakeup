@@ -1,0 +1,52 @@
+{
+  "current": {
+    "logo": "shopify://shop_images/WU_LOGO_transparent.png",
+    "favicon": "shopify://shop_images/Favicon.png",
+    "free_shipping": 89,
+    "shipping_page": "/pages/versand-rabatte",
+    "street": "Landstraßer Hauptstraße 105",
+    "zip": "1030",
+    "city": "Wien",
+    "phone": "+43 1 9089092",
+    "hours": "Mo–Fr 10:00–18:30 Uhr, Sa 10:00–17:00 Uhr",
+    "instagram": "https://www.instagram.com/wakeupespresso_wien/",
+    "seo_placeholder": true,
+    "blocks": {
+      "855628211100114053": {
+        "type": "shopify://apps/klaviyo-email-marketing-sms/blocks/klaviyo-onsite-embed/2632fe16-c075-4321-a88b-50b567f42507",
+        "disabled": false,
+        "settings": {}
+      },
+      "15557474716127144420": {
+        "type": "shopify://apps/kaching-bundles/blocks/app-embed-block/6c637362-a106-4a32-94ac-94dcfd68cdb8",
+        "disabled": true,
+        "settings": {}
+      },
+      "1768834845299682660": {
+        "type": "shopify://apps/subscriptions/blocks/app-embed-block/a3bfe9ec-96f8-4508-a003-df608a36d2ad",
+        "disabled": true,
+        "settings": {
+          "color_text_title": "#6D7175",
+          "color_text_body": "#6D7175",
+          "dividers_color": "#8F8D8D",
+          "bacgkround_color": "#FFFFFF",
+          "border_thickness": 1,
+          "border_radius": 0,
+          "subscription_policy_url": ""
+        }
+      },
+      "39691781635182050000": {
+        "type": "shopify://apps/pandectes-gdpr/blocks/banner/58c0baa2-6cc1-480c-9ea6-38d6d559556a",
+        "disabled": false,
+        "settings": {
+          "fast_load": false
+        }
+      },
+      "11532412952436166569": {
+        "type": "shopify://apps/loox-reviews/blocks/loox-inject/5c3b337f-fd14-4df5-b1d6-80ec13e6e28e",
+        "disabled": false,
+        "settings": {}
+      }
+    }
+  }
+}

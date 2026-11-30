@@ -1,0 +1,11 @@
+<div class="wrap page-head">{% render 'wu-crumbs', mid_title: blog.title, mid_url: blog.url, last: article.title %}<h1>{{ article.title }}</h1>
+<p class="byline">{{ 'blog.by' | t: author: article.author }} · <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{{ article.published_at | date: '%d.%m.%Y' }}</time></p></div>
+<div class="wrap" style="padding-bottom:64px">
+  {%- if article.image -%}{{ article.image | image_url: width: 1400 | image_tag: alt: article.image.alt, class: 'lead-img', loading: 'eager' }}{%- endif -%}
+  <div class="rich prose">{{ article.content }}</div>
+  <p style="margin-top:32px"><a class="btn ghost sm" href="{{ blog.url }}">{{ 'blog.all' | t }}</a></p>
+</div>
+<script type="application/ld+json">{{ article | structured_data }}</script>
+{% schema %}
+{ "name": "Blogbeitrag" }
+{% endschema %}

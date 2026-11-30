@@ -1,0 +1,12 @@
+{
+  "type": "footer",
+  "name": "Fußbereich",
+  "sections": {
+    "footer": { "type": "wu-footer", "blocks": {
+      "shop": { "type": "menu", "settings": { "title": "Sortiment", "menu": "neues-menu-2-3" } },
+      "info": { "type": "menu", "settings": { "title": "Infos", "menu": "secondary-men-punkte" } },
+      "contact": { "type": "contact", "settings": { "menu": "third-men-punkte" } }
+    }, "block_order": ["shop", "info", "contact"], "settings": {} }
+  },
+  "order": ["footer"]
+}

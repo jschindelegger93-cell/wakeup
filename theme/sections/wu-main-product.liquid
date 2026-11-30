@@ -1,0 +1,137 @@
+{%- liquid
+  assign v = product.selected_or_first_available_variant
+  assign mf = product.metafields.custom
+  assign rating = product.metafields.reviews.rating.value
+  assign rcount = product.metafields.reviews.rating_count.value
+  assign aromas = mf.aromen.value | newline_to_br | strip_newlines | split: '<br />'
+  assign col = product.collections.first
+  assign form_id = 'product-form-' | append: section.id
+  assign karton = nil
+  for variant in product.variants
+    if variant.title contains 'Karton'
+      assign karton = variant
+    endif
+  endfor
+-%}
+<div class="wrap page-head pdp-crumb">{% render 'wu-crumbs', mid_title: col.title, mid_url: col.url, last: product.title %}</div>
+<div class="wrap pdp" data-product>
+  <div class="pdp-left">
+    <div class="pdp-media">
+      {%- if product.featured_media -%}
+        {{ product.selected_or_first_available_variant.featured_image | default: product.featured_image | image_url: width: 1200 | image_tag: id: 'pdp-img', alt: product.title, fetchpriority: 'high', loading: 'eager', widths: '500,800,1200', sizes: '(min-width:900px) 50vw, 100vw' }}
+      {%- else -%}{{ 'product-1' | placeholder_svg_tag }}{%- endif -%}
+    </div>
+    {%- if product.images.size > 1 -%}
+    <div class="thumbs" id="thumbs">
+      {%- for image in product.images -%}
+        <button class="thumb{% if forloop.first %} on{% endif %}" type="button" data-thumb="{{ image | image_url: width: 1200 }}" aria-label="{{ 'product.image_n' | t: n: forloop.index }}">{{ image | image_url: width: 160 | image_tag: alt: '', loading: 'lazy', width: 120, height: 120 }}</button>
+      {%- endfor -%}
+    </div>
+    {%- endif -%}
+  </div>
+  <div class="pdp-buy">
+    <a class="vendor" href="{{ product.vendor | url_for_vendor }}">{{ product.vendor }}</a>
+    <h1>{{ product.title }}</h1>
+    <div class="pdp-price">
+      <span class="price" data-price>{%- if v.compare_at_price > v.price -%}<del>{{ v.compare_at_price | money }}</del>{%- endif -%}{{ v.price | money }}</span>
+      {%- if mf.product_label_1.value != blank or mf.product_label_2.value != blank -%}<span class="labels">{% if mf.product_label_1.value != blank %}<span>{{ mf.product_label_1.value | escape }}</span>{% endif %}{% if mf.product_label_2.value != blank %}<span>{{ mf.product_label_2.value | escape }}</span>{% endif %}</span>{%- endif -%}
+    </div>
+    <p class="pdp-note">{{ 'product.tax_note_html' | t: url: settings.shipping_page, amount: settings.free_shipping }}</p>
+
+    {%- for block in section.blocks -%}
+      {%- case block.type -%}
+        {%- when '@app' -%}
+          <div class="pdp-app">{% render block %}</div>
+        {%- when 'rating' -%}
+          {%- if rating and rcount > 0 -%}<a class="rate" href="#bewertungen" {{ block.shopify_attributes }}><span class="stars" style="--v:{{ rating.rating }}" role="img" aria-label="{{ rating.rating }} / 5">★★★★★</span><span>{{ rating.rating | round: 1 | replace: '.', ',' }} ({{ rcount }} {{ 'product.reviews' | t }})</span></a>{%- endif -%}
+        {%- when 'aromas' -%}
+          {%- if aromas.size > 0 and aromas.first != blank -%}
+          <div class="aromen" {{ block.shopify_attributes }}><b>{{ 'product.aromas' | t }}</b><ul>{%- for a in aromas -%}{%- assign at = a | strip -%}{%- if at != blank -%}<li>{% render 'wu-aroma-icon', name: at %}<span>{{ at | escape }}</span></li>{%- endif -%}{%- endfor -%}</ul></div>
+          {%- endif -%}
+        {%- when 'profile' -%}
+          {%- if mf.arabica.value or mf.roestung.value -%}
+          <div class="profile" {{ block.shopify_attributes }}>
+            {%- if mf.arabica.value -%}{%- assign robusta = 100 | minus: mf.arabica.value -%}
+              <div><div class="blend-l"><span><b>{{ mf.arabica.value }} %</b> Arabica</span><span><b>{{ robusta }} %</b> Robusta</span></div><div class="blend"><b style="width:{{ mf.arabica.value }}%"></b></div></div>
+            {%- endif -%}
+            {%- if mf.roestung.value -%}<div class="srow"><b>{{ 'product.roast_level' | t }}</b><span class="seg" role="img" aria-label="{{ mf.roestung.value }} / 5">{%- for i in (1..5) -%}<i{% if i <= mf.roestung.value %} class="on"{% endif %}></i>{%- endfor -%}</span></div>{%- endif -%}
+            {%- if mf.bitterkeit.value -%}<div class="srow"><b>{{ 'product.bitter' | t }}</b><span class="seg" role="img" aria-label="{{ mf.bitterkeit.value }} / 5">{%- for i in (1..5) -%}<i{% if i <= mf.bitterkeit.value %} class="on"{% endif %}></i>{%- endfor -%}</span></div>{%- endif -%}
+          </div>
+          {%- endif -%}
+        {%- when 'staffel' -%}
+          {%- if karton and product.variants.first.price > 0 -%}
+          <table class="staffel" {{ block.shopify_attributes }}><thead><tr><th>{{ 'product.staffel_qty' | t }}</th><th>{{ 'product.staffel_price' | t }}</th></tr></thead><tbody><tr><td>{{ 'product.staffel_1' | t }}</td><td>{{ product.variants.first.price | money }}</td></tr><tr><td>{{ 'product.staffel_6' | t }}</td><td>{{ karton.price | divided_by: 6.0 | round | money }}</td></tr></tbody></table>
+          {%- endif -%}
+        {%- when 'buy' -%}
+          {%- form 'product', product, id: form_id, class: 'pdp-form', novalidate: 'novalidate' -%}
+            <input type="hidden" name="id" value="{{ v.id }}" data-variant-id>
+            {%- unless product.has_only_default_variant -%}
+              <p class="opt-l">{{ product.options_with_values.first.name | default: 'product.size' | escape }}</p>
+              <div class="opts" role="radiogroup" aria-label="{{ product.options_with_values.first.name | escape }}">
+                {%- for variant in product.variants -%}
+                  <button class="opt{% if variant.id == v.id %} on{% endif %}" type="button" role="radio" aria-checked="{% if variant.id == v.id %}true{% else %}false{% endif %}" data-opt="{{ variant.id }}" data-price="{{ variant.price | money | escape }}" data-compare="{% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | money | escape }}{% endif %}" data-image="{% if variant.featured_image %}{{ variant.featured_image | image_url: width: 1200 }}{% endif %}"{% unless variant.available %} disabled{% endunless %}>
+                    <div><b>{{ variant.title | escape }}</b>{%- unless variant.available -%}<span>{{ 'product.sold_out' | t }}</span>{%- endunless -%}</div><strong>{{ variant.price | money }}</strong>
+                  </button>
+                {%- endfor -%}
+              </div>
+            {%- endunless -%}
+            <div class="buy">
+              <div class="qty"><button type="button" data-qty="-1" aria-label="{{ 'product.qty_less' | t }}">−</button><output data-qty-out>1</output><input type="hidden" name="quantity" value="1" data-qty-in><button type="button" data-qty="1" aria-label="{{ 'product.qty_more' | t }}">+</button></div>
+              <button class="btn" type="submit" data-add-pdp{% unless v.available %} disabled{% endunless %}>{% if v.available %}{{ 'product.add' | t }}{% else %}{{ 'product.sold_out' | t }}{% endif %}</button>
+            </div>
+            {%- if block.settings.dynamic -%}{{ form | payment_button }}{%- endif -%}
+          {%- endform -%}
+          {%- if block.settings.note != blank -%}<p class="dispatch">{{ block.settings.note | escape }}</p>{%- endif -%}
+        {%- when 'bullets' -%}
+          <ul class="bul" {{ block.shopify_attributes }}>
+            {%- if mf.mischung.value != blank -%}<li>{% render 'wu-icon', name: 'check' %}<span><b>{{ 'product.blend' | t }}:</b> {{ mf.mischung.value | escape }}</span></li>{%- endif -%}
+            {%- if mf.getraenke.value != blank -%}<li>{% render 'wu-icon', name: 'check' %}<span><b>{{ 'product.drinks' | t }}:</b> {{ mf.getraenke.value | join: ', ' | escape }}</span></li>{%- endif -%}
+            {%- if mf.zubereitung.value != blank -%}<li>{% render 'wu-icon', name: 'check' %}<span><b>{{ 'product.prep' | t }}:</b> {{ mf.zubereitung.value | join: ', ' | escape }}</span></li>{%- endif -%}
+            {%- if mf.herkunft.value != blank -%}<li>{% render 'wu-icon', name: 'check' %}<span>{{ mf.herkunft.value | escape }}</span></li>{%- endif -%}
+          </ul>
+        {%- when 'text' -%}
+          <p class="dispatch" {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</p>
+        {%- when 'accordion' -%}
+          <div class="acc" {{ block.shopify_attributes }}><details><summary>{{ block.settings.title | escape }}</summary><div class="rich">{{ block.settings.text }}{{ block.settings.page.content }}</div></details></div>
+      {%- endcase -%}
+    {%- endfor -%}
+  </div>
+</div>
+
+{%- if product.description != blank -%}
+<section class="sec"><div class="wrap kd">
+  <div>
+    <p class="eye">{{ 'product.details_eye' | t }}</p>
+    <h2>{{ section.settings.details_heading | default: product.title | escape }}</h2>
+    {%- if mf.saeure.value or mf.koerper.value or mf.intensitaet.value -%}
+    <dl class="kd-rows">
+      {%- if mf.saeure.value -%}<div><dt>{{ 'product.acid' | t }}</dt><dd><span class="kd-bar" role="img" aria-label="{{ mf.saeure.value }} / 5">{%- for i in (1..5) -%}<i{% if i <= mf.saeure.value %} class="on"{% endif %}></i>{%- endfor -%}</span></dd></div>{%- endif -%}
+      {%- if mf.koerper.value -%}<div><dt>{{ 'product.body' | t }}</dt><dd><span class="kd-bar" role="img" aria-label="{{ mf.koerper.value }} / 5">{%- for i in (1..5) -%}<i{% if i <= mf.koerper.value %} class="on"{% endif %}></i>{%- endfor -%}</span></dd></div>{%- endif -%}
+      {%- if mf.intensitaet.value -%}<div><dt>{{ 'product.intensity' | t }}</dt><dd><em>{{ mf.intensitaet.value }} / 10</em></dd></div>{%- endif -%}
+    </dl>
+    {%- endif -%}
+    <div class="rich kd-desc">{{ product.description }}</div>
+  </div>
+  <figure class="kd-img">{%- assign dimg = product.images[1] | default: product.featured_image -%}{%- if dimg -%}{{ dimg | image_url: width: 900 | image_tag: alt: product.title, loading: 'lazy' }}{%- endif -%}</figure>
+</div></section>
+{%- endif -%}
+
+<div class="sticky-buy"><span class="price" data-price-sticky>{{ v.price | money }}</span><button class="btn" type="submit" form="{{ form_id }}"{% unless v.available %} disabled{% endunless %}>{{ 'product.add' | t }}</button></div>
+<script type="application/ld+json">{{ product | structured_data }}</script>
+{% schema %}
+{
+  "name": "Produkt",
+  "settings": [ { "type": "text", "id": "details_heading", "label": "Überschrift Details", "info": "Leer: Produktname" } ],
+  "blocks": [
+    { "type": "@app" },
+    { "type": "rating", "name": "Sterne (Metafeld)", "limit": 1 },
+    { "type": "aromas", "name": "Aromanoten", "limit": 1 },
+    { "type": "profile", "name": "Mischung und Röstgrad", "limit": 1 },
+    { "type": "staffel", "name": "Staffelpreise 5+1", "limit": 1 },
+    { "type": "buy", "name": "Varianten und Kaufen", "limit": 1, "settings": [ { "type": "checkbox", "id": "dynamic", "label": "Schnellkauf-Button anzeigen", "default": false }, { "type": "text", "id": "note", "label": "Lieferhinweis", "default": "Lieferung 1 bis 3 Werktage in Österreich. Bis 13 Uhr bestellt, meist noch heute verschickt." } ] },
+    { "type": "bullets", "name": "Eckdaten (Metafelder)", "limit": 1 },
+    { "type": "text", "name": "Hinweistext", "settings": [ { "type": "text", "id": "text", "label": "Text" } ] },
+    { "type": "accordion", "name": "Aufklapptext", "settings": [ { "type": "text", "id": "title", "label": "Titel", "default": "Versand & Lieferung" }, { "type": "richtext", "id": "text", "label": "Text" }, { "type": "page", "id": "page", "label": "Oder Inhalt einer Seite" } ] }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,52 @@
+{%- paginate collection.products by section.settings.per_page -%}
+<div class="wrap page-head ph-list">
+  {% render 'wu-crumbs', last: collection.title %}
+  <h1>{{ collection.metafields.custom.h1.value | default: collection.title | escape }}</h1>
+</div>
+<div class="wrap" style="padding-bottom:48px">
+  <form class="filters" method="get" action="{{ collection.url }}" data-filters>
+    {%- assign shown = 0 -%}
+    {%- for filter in collection.filters -%}
+      {%- if filter.type == 'list' and shown < section.settings.max_filters and filter.values.size > 1 -%}
+        {%- assign shown = shown | plus: 1 -%}
+        <label class="fsel"><span>{{ filter.label | escape }}</span>
+          <select name="{{ filter.param_name }}">
+            <option value="">{{ 'collection.all' | t }}</option>
+            {%- assign vals = filter.values | sort_natural: 'label' -%}
+            {%- for value in vals -%}<option value="{{ value.value | escape }}"{% if value.active %} selected{% endif %}{% if value.count == 0 and value.active == false %} disabled{% endif %}>{{ value.label | escape }} ({{ value.count }})</option>{%- endfor -%}
+          </select>
+        </label>
+      {%- endif -%}
+    {%- endfor -%}
+    <label class="fsel"><span>{{ 'collection.sort' | t }}</span>
+      <select name="sort_by">
+        {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+        {%- for option in collection.sort_options -%}<option value="{{ option.value | escape }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name | escape }}</option>{%- endfor -%}
+      </select>
+    </label>
+    <noscript><button class="btn sm" type="submit">OK</button></noscript>
+  </form>
+  <p class="count">{%- if collection.products_count == 1 -%}{{ 'collection.count_one' | t }}{%- else -%}{{ 'collection.count_other' | t: count: collection.products_count }}{%- endif -%}</p>
+  {%- if collection.products.size > 0 -%}
+    <div class="grid">{%- for product in collection.products -%}{% render 'wu-card', product: product %}{%- endfor -%}</div>
+  {%- else -%}
+    <div class="empty">{{ 'collection.empty' | t }}<br><br><a class="btn sm ghost" href="{{ collection.url }}">{{ 'collection.reset' | t }}</a></div>
+  {%- endif -%}
+  {% render 'wu-pagination', paginate: paginate %}
+</div>
+{%- if collection.description != blank and paginate.current_page == 1 -%}
+<section class="seo"><div class="wrap"><div class="rich seo-text">{{ collection.description }}</div></div></section>
+{%- endif -%}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CollectionPage","name":{{ collection.title | json }},"url":{{ canonical_url | json }},"mainEntity":{"@type":"ItemList","numberOfItems":{{ collection.products_count }},"itemListElement":[{%- for product in collection.products -%}{"@type":"ListItem","position":{{ forloop.index }},"url":{{ shop.url | append: product.url | json }},"name":{{ product.title | json }}}{% unless forloop.last %},{% endunless %}{%- endfor -%}]}}
+</script>
+{%- endpaginate -%}
+{% schema %}
+{
+  "name": "Kollektion",
+  "settings": [
+    { "type": "range", "id": "per_page", "label": "Produkte pro Seite", "min": 12, "max": 48, "step": 4, "default": 48 },
+    { "type": "range", "id": "max_filters", "label": "Maximale Anzahl Filter", "min": 0, "max": 5, "step": 1, "default": 3 }
+  ]
+}
+{% endschema %}

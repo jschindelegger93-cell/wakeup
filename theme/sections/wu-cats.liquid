@@ -1,0 +1,17 @@
+<section class="sec cats-sec">
+  <div class="wrap"><div class="cats">
+    {%- for block in section.blocks -%}
+      <a class="cat{% if block.settings.dark %} dark{% endif %}" href="{{ block.settings.link }}" {{ block.shopify_attributes }}>
+        {%- if block.settings.image != blank -%}{{ block.settings.image | image_url: width: 1200 | image_tag: alt: '', loading: 'lazy' }}{%- endif -%}
+        <h3>{{ block.settings.title | escape }}</h3><span>{{ block.settings.text | escape }}</span>
+      </a>
+    {%- endfor -%}
+  </div></div>
+</section>
+{% schema %}
+{
+  "name": "Kategorien",
+  "blocks": [ { "type": "cat", "name": "Kategorie", "settings": [ { "type": "image_picker", "id": "image", "label": "Bild" }, { "type": "text", "id": "title", "label": "Titel", "default": "Kaffee" }, { "type": "text", "id": "text", "label": "Text" }, { "type": "url", "id": "link", "label": "Link" }, { "type": "checkbox", "id": "dark", "label": "Dunkle Kachel", "default": false } ] } ],
+  "presets": [ { "name": "Kategorien", "blocks": [ { "type": "cat" }, { "type": "cat" }, { "type": "cat" } ] } ]
+}
+{% endschema %}

@@ -1,0 +1,23 @@
+[
+  { "name": "theme_info", "theme_name": "Wake Up Relaunch", "theme_version": "1.0.0", "theme_author": "Scalegroup", "theme_documentation_url": "https://www.wakeup-espresso.com", "theme_support_url": "https://www.wakeup-espresso.com/pages/contact" },
+  { "name": "Marke", "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo" },
+    { "type": "image_picker", "id": "favicon", "label": "Favicon" },
+    { "type": "image_picker", "id": "share_image", "label": "Bild für soziale Medien" }
+  ] },
+  { "name": "Versand", "settings": [
+    { "type": "number", "id": "free_shipping", "label": "Gratis-Versand ab (Euro)", "default": 89 },
+    { "type": "url", "id": "shipping_page", "label": "Seite Versand" }
+  ] },
+  { "name": "Kontakt", "settings": [
+    { "type": "text", "id": "street", "label": "Straße", "default": "Landstraßer Hauptstraße 105" },
+    { "type": "text", "id": "zip", "label": "PLZ", "default": "1030" },
+    { "type": "text", "id": "city", "label": "Ort", "default": "Wien" },
+    { "type": "text", "id": "phone", "label": "Telefon", "default": "+43 1 9089092" },
+    { "type": "text", "id": "hours", "label": "Öffnungszeiten", "default": "Mo–Fr 10:00–18:30 Uhr, Sa 10:00–17:00 Uhr" },
+    { "type": "url", "id": "instagram", "label": "Instagram" }
+  ] },
+  { "name": "SEO", "settings": [
+    { "type": "checkbox", "id": "seo_placeholder", "label": "SEO-Platzhalter anzeigen, solange kein Text gepflegt ist", "info": "Vor dem Veröffentlichen ausschalten.", "default": true }
+  ] }
+]

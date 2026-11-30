@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "main": {
+      "type": "wu-main-collection",
+      "settings": {}
+    },
+    "seoslot": {
+      "type": "wu-seo-slot",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "seoslot"
+  ]
+}

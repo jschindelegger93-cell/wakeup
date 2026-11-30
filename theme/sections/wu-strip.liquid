@@ -1,0 +1,12 @@
+<section class="strip" aria-label="{{ section.settings.label | escape }}">
+  {%- for block in section.blocks -%}{%- if block.settings.image != blank -%}{{ block.settings.image | image_url: width: 1200 | image_tag: alt: block.settings.image.alt, loading: 'lazy', widths: '400,600,900,1200', sizes: '(min-width:760px) 25vw, 50vw' }}{%- endif -%}{%- endfor -%}
+</section>
+{% schema %}
+{
+  "name": "Bildstreifen",
+  "settings": [ { "type": "text", "id": "label", "label": "Bezeichnung für Screenreader", "default": "Eindrücke aus Geschäft und Werkstatt" } ],
+  "blocks": [ { "type": "image", "name": "Bild", "settings": [ { "type": "image_picker", "id": "image", "label": "Bild" } ] } ],
+  "max_blocks": 6,
+  "presets": [ { "name": "Bildstreifen", "blocks": [ { "type": "image" }, { "type": "image" }, { "type": "image" }, { "type": "image" } ] } ]
+}
+{% endschema %}

@@ -1,0 +1,13 @@
+{%- if section.settings.html != blank -%}
+<section class="seo seo-home"><div class="wrap">
+  <div class="rich seo-text seo-cols" id="seo-text-{{ section.id }}">{{ section.settings.html }}</div>
+  <button class="btn ghost sm seo-more" type="button" data-seo-more aria-expanded="false" aria-controls="seo-text-{{ section.id }}" data-more="{{ 'general.read_more' | t }}" data-less="{{ 'general.read_less' | t }}">{{ 'general.read_more' | t }}</button>
+</div></section>
+{%- endif -%}
+{% schema %}
+{
+  "name": "SEO-Text zweispaltig",
+  "settings": [ { "type": "html", "id": "html", "label": "Text (HTML)" } ],
+  "presets": [ { "name": "SEO-Text zweispaltig" } ]
+}
+{% endschema %}

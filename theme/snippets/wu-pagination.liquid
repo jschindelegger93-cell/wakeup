@@ -1,0 +1,11 @@
+{%- if paginate.pages > 1 -%}
+<nav class="pager" aria-label="{{ 'general.page' | t }}" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:32px">
+  {%- if paginate.previous -%}<a class="btn sm ghost" href="{{ paginate.previous.url }}" rel="prev">{{ 'general.prev' | t }}</a>{%- endif -%}
+  {%- for part in paginate.parts -%}
+    {%- if part.is_link -%}<a class="btn sm ghost" href="{{ part.url }}">{{ part.title }}</a>
+    {%- elsif part.title == paginate.current_page -%}<span class="btn sm" aria-current="page">{{ part.title }}</span>
+    {%- else -%}<span style="align-self:center">{{ part.title }}</span>{%- endif -%}
+  {%- endfor -%}
+  {%- if paginate.next -%}<a class="btn sm ghost" href="{{ paginate.next.url }}" rel="next">{{ 'general.next' | t }}</a>{%- endif -%}
+</nav>
+{%- endif -%}

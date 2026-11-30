@@ -1,0 +1,30 @@
+<section class="sec band">
+  <div class="wrap split">
+    <div>
+      <h2>{{ section.settings.heading | escape }}</h2>
+      <ol class="steps">
+        {%- for block in section.blocks -%}<li {{ block.shopify_attributes }}><div><b>{{ block.settings.title | escape }}</b><span>{{ block.settings.text | escape }}</span></div></li>{%- endfor -%}
+      </ol>
+      {%- if section.settings.btn != blank -%}<a class="btn" style="margin-top:24px" href="{{ section.settings.link }}">{{ section.settings.btn | escape }}</a>{%- endif -%}
+    </div>
+    <div>
+      <h2>{{ section.settings.heading2 | escape }}</h2>
+      <p style="margin-top:10px;color:var(--mut)">{{ section.settings.text2 | escape }}</p>
+      {%- if section.settings.btn2 != blank -%}<a class="btn ghost" style="margin-top:20px" href="{{ section.settings.link2 }}">{{ section.settings.btn2 | escape }}</a>{%- endif -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Schritte und Hinweis",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Überschrift links", "default": "So funktioniert 5+1" },
+    { "type": "text", "id": "btn", "label": "Button links" }, { "type": "url", "id": "link", "label": "Link links" },
+    { "type": "text", "id": "heading2", "label": "Überschrift rechts", "default": "Noch unsicher?" },
+    { "type": "textarea", "id": "text2", "label": "Text rechts" },
+    { "type": "text", "id": "btn2", "label": "Button rechts" }, { "type": "url", "id": "link2", "label": "Link rechts" }
+  ],
+  "blocks": [ { "type": "step", "name": "Schritt", "settings": [ { "type": "text", "id": "title", "label": "Titel", "default": "Schritt" }, { "type": "text", "id": "text", "label": "Text" } ] } ],
+  "presets": [ { "name": "Schritte und Hinweis", "blocks": [ { "type": "step" }, { "type": "step" }, { "type": "step" } ] } ]
+}
+{% endschema %}

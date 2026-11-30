@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#b73833">
+  <link rel="canonical" href="{{ canonical_url }}">
+  {%- if settings.favicon != blank -%}<link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 64, height: 64 }}">{%- endif -%}
+  <title>{{ page_title }}{% if current_tags %} – {{ current_tags | join: ', ' }}{% endif %}{% if current_page != 1 %} – Seite {{ current_page }}{% endif %}{% unless page_title contains shop.name %} – {{ shop.name }}{% endunless %}</title>
+  {%- if page_description -%}<meta name="description" content="{{ page_description | escape }}">{%- endif -%}
+  {% render 'wu-meta' %}
+  <link rel="preload" href="{{ 'open-sans.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin>
+  {{ 'wu.css' | asset_url | stylesheet_tag }}
+  {{ content_for_header }}
+</head>
+<body class="template-{{ template.name }}">
+  <a class="skip" href="#app">{{ 'general.skip' | t }}</a>
+  {% sections 'header-group' %}
+  <div class="tricolore" aria-hidden="true"></div>
+  <main id="app">{{ content_for_layout }}</main>
+  {% sections 'footer-group' %}
+  {% render 'wu-cart-drawer' %}
+  <script>
+    window.WU = {
+      routes: { cart: {{ routes.cart_url | json }}, cartAdd: {{ routes.cart_add_url | append: '.js' | json }}, cartChange: {{ routes.cart_change_url | append: '.js' | json }}, recs: {{ routes.product_recommendations_url | json }} },
+      freeShipping: {{ settings.free_shipping | default: 89 | times: 100 }},
+      currency: {{ cart.currency.iso_code | json }},
+      t: { empty: {{ 'cart.empty' | t | json }}, discover: {{ 'cart.discover' | t | json }}, less: {{ 'cart.less' | t | json }}, more: {{ 'cart.more' | t | json }}, subtotal: {{ 'cart.subtotal' | t | json }}, discount: {{ 'cart.discount' | t | json }}, total: {{ 'cart.total' | t | json }}, fine: {{ 'cart.fine' | t | json }}, checkout: {{ 'cart.checkout' | t | json }}, shipRest: {{ 'cart.ship_rest' | t | json }}, shipDone: {{ 'cart.ship_done' | t | json }}, error: {{ 'cart.error' | t | json }} }
+    };
+  </script>
+  <script src="{{ 'wu.js' | asset_url }}" defer></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<footer class="foot">
+  <div class="wrap foot-news">
+    <div><h2>{{ section.settings.news_title | escape }}</h2><p>{{ section.settings.news_text | escape }}</p></div>
+    {%- form 'customer', class: 'news', id: 'wu-newsletter' -%}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      <label class="sr" for="nl-mail">{{ 'newsletter.label' | t }}</label>
+      <div class="news-row"><input id="nl-mail" type="email" name="contact[email]" autocomplete="email" placeholder="name@beispiel.at" required value="{{ form.email }}"><button class="btn light" type="submit">{{ 'newsletter.submit' | t }}</button></div>
+      <label class="news-ok"><input type="checkbox" name="consent" required><span>{{ 'newsletter.consent' | t }}</span></label>
+      <p class="news-msg" role="status" aria-live="polite">{%- if form.posted_successfully? -%}{{ 'newsletter.success' | t }}{%- elsif form.errors -%}{{ form.errors | default_errors | strip_html }}{%- endif -%}</p>
+    {%- endform -%}
+  </div>
+  <div class="wrap foot-in">
+    {%- for block in section.blocks -%}
+      {%- case block.type -%}
+        {%- when 'menu' -%}
+          <nav aria-label="{{ block.settings.title | escape }}" {{ block.shopify_attributes }}>
+            <h3>{{ block.settings.title | escape }}</h3>
+            {%- for link in block.settings.menu.links -%}
+              <a href="{{ link.url }}">{{ link.title }}</a>
+              {%- for child in link.links -%}<a href="{{ child.url }}">{{ child.title }}</a>{%- endfor -%}
+            {%- endfor -%}
+          </nav>
+        {%- when 'contact' -%}
+          <div {{ block.shopify_attributes }}>
+            <h3>{{ block.settings.policy_title | escape }}</h3>
+            {%- for link in block.settings.menu.links -%}<a href="{{ link.url }}">{{ link.title }}</a>{%- endfor -%}
+            <h3 class="h3b">{{ shop.name }}</h3>
+            <address>{{ settings.street }}<br>{{ settings.zip }} {{ settings.city }}<br>{%- if settings.phone != blank -%}<a href="tel:{{ settings.phone | remove: ' ' }}">{{ settings.phone }}</a>{%- endif -%}<a href="mailto:{{ shop.email }}">{{ shop.email }}</a></address>
+            <p class="foot-hours">{{ settings.hours }}</p>
+            {%- if settings.instagram != blank -%}<a href="{{ settings.instagram }}" rel="noopener">Instagram</a>{%- endif -%}
+          </div>
+      {%- endcase -%}
+    {%- endfor -%}
+  </div>
+  <div class="wrap foot-pay"><h3 class="sr">Zahlungsarten</h3><ul class="pay-icons">{%- for type in shop.enabled_payment_types -%}<li>{{ type | payment_type_svg_tag: class: 'pay-ico' }}</li>{%- endfor -%}</ul></div>
+  <div class="wrap foot-end"><small>© {{ 'now' | date: '%Y' }} {{ shop.name }}. {{ section.settings.legal | escape }}</small></div>
+</footer>
+{% schema %}
+{
+  "name": "Fußbereich",
+  "settings": [
+    { "type": "text", "id": "news_title", "label": "Newsletter Titel", "default": "Newsletter" },
+    { "type": "text", "id": "news_text", "label": "Newsletter Text", "default": "Bleib am Laufenden und melde dich für unseren Newsletter an!" },
+    { "type": "text", "id": "legal", "label": "Hinweis", "default": "Alle Preise inkl. MwSt., zzgl. Versand." }
+  ],
+  "blocks": [
+    { "type": "menu", "name": "Menü", "settings": [ { "type": "text", "id": "title", "label": "Titel", "default": "Kaffee" }, { "type": "link_list", "id": "menu", "label": "Menü" } ] },
+    { "type": "contact", "name": "Richtlinien und Kontakt", "limit": 1, "settings": [ { "type": "text", "id": "policy_title", "label": "Titel Richtlinien", "default": "Richtlinien" }, { "type": "link_list", "id": "menu", "label": "Menü Richtlinien" } ] }
+  ]
+}
+{% endschema %}

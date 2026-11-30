@@ -1,0 +1,206 @@
+{
+  "sections": {
+    "main": {
+      "type": "wu-main-product",
+      "blocks": {
+        "rating": {
+          "type": "rating",
+          "settings": {}
+        },
+        "aromas": {
+          "type": "aromas",
+          "settings": {}
+        },
+        "profile": {
+          "type": "profile",
+          "settings": {}
+        },
+        "staffel": {
+          "type": "staffel",
+          "settings": {}
+        },
+        "buy": {
+          "type": "buy",
+          "settings": {
+            "dynamic": false,
+            "note": "Lieferung 1 bis 3 Werktage in Österreich. Bis 13 Uhr bestellt, meist noch heute verschickt."
+          }
+        },
+        "subs": {
+          "type": "shopify://apps/subscriptions/blocks/app-block/a3bfe9ec-96f8-4508-a003-df608a36d2ad",
+          "settings": {
+            "widget_style": "card",
+            "widget_style_card_selector": "radio_button",
+            "subscription_policy_url": "",
+            "color_text_body": "#6d7175",
+            "dividers_color": "#8f8d8d",
+            "background_color": "#ffffff",
+            "border_thickness": 1,
+            "border_radius": 0,
+            "product": "{{product}}"
+          }
+        },
+        "bullets": {
+          "type": "bullets",
+          "settings": {}
+        },
+        "acc0": {
+          "type": "accordion",
+          "settings": {
+            "title": "Versand & Lieferung",
+            "text": "<p>Wir verschicken in der Regel am gleichen Tag, von Montag bis Samstag. Je nach Adresse ist dein Paket in 1 bis 3 Werktagen bei dir. In Österreich ist der Versand ab € 89 Warenwert kostenlos, darunter kostet er € 4,99.</p><p><a href=\"/pages/versand-rabatte\">Alle Versandkosten und Länder</a></p>"
+          }
+        },
+        "acc1": {
+          "type": "accordion",
+          "settings": {
+            "title": "Verpackungseinheiten & Rabatte",
+            "text": "<p>In Italien ist die Standardverpackung für Bohnenkaffee meistens das Kilo. Einige Sorten führen wir auch in 500 g oder 250 g.</p><ul><li><strong>Karton (5+1 kg gratis):</strong> Der Preis ist bereits reduziert, du zahlst 5 kg und bekommst 6.</li><li><strong>Karton (12 × 500 g):</strong> 10 Packungen zahlen, 2 Packungen gratis.</li><li><strong>Steige (20 Stück):</strong> 10 % Rabatt auf die Steige.</li><li><strong>Abo:</strong> 1 bis 3 % zusätzlicher Rabatt, jederzeit pausieren oder kündigen.</li></ul><p><a href=\"/pages/kaffeeabonnement\">So funktioniert das Kaffee-Abo</a></p>"
+          }
+        }
+      },
+      "block_order": [
+        "rating",
+        "aromas",
+        "profile",
+        "staffel",
+        "buy",
+        "subs",
+        "bullets",
+        "acc0",
+        "acc1"
+      ],
+      "settings": {}
+    },
+    "usp": {
+      "type": "wu-trust",
+      "blocks": {
+        "u0": {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "title": "Kostenloser Versand ab 89 €",
+            "text": "Schnell und sicher geliefert"
+          }
+        },
+        "u1": {
+          "type": "item",
+          "settings": {
+            "icon": "card",
+            "title": "Expressversand",
+            "text": "Wenn es schnell gehen muss"
+          }
+        },
+        "u2": {
+          "type": "item",
+          "settings": {
+            "icon": "chat",
+            "title": "Familienunternehmen",
+            "text": "Mit Liebe zum Kaffee"
+          }
+        },
+        "u3": {
+          "type": "item",
+          "settings": {
+            "icon": "home",
+            "title": "Persönliche Beratung",
+            "text": "Kompetent für dich da"
+          }
+        }
+      },
+      "block_order": [
+        "u0",
+        "u1",
+        "u2",
+        "u3"
+      ],
+      "settings": {
+        "style": "usp"
+      }
+    },
+    "reviews": {
+      "type": "wu-apps",
+      "blocks": {
+        "loox": {
+          "type": "shopify://apps/loox-reviews/blocks/loox-dynamic-section/5c3b337f-fd14-4df5-b1d6-80ec13e6e28e",
+          "settings": {
+            "reviews_to_display": "",
+            "default_tab": "automatic",
+            "only_photos": false,
+            "aggregated": false,
+            "limit": 20,
+            "hide_thumbnails": false,
+            "maxwidth": 1080,
+            "is_sample": false
+          }
+        }
+      },
+      "block_order": [
+        "loox"
+      ],
+      "settings": {
+        "heading": "Bewertungen",
+        "band": true
+      }
+    },
+    "recs": {
+      "type": "wu-recommendations",
+      "settings": {}
+    },
+    "seoslot": {
+      "type": "wu-seo-slot",
+      "settings": {}
+    },
+    "strip": {
+      "type": "wu-strip",
+      "blocks": {
+        "i0": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/ScrollingBoxes3.png"
+          }
+        },
+        "i1": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/ScrollingBoxes1.png"
+          }
+        },
+        "i2": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/duotone_26.png"
+          }
+        },
+        "i3": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/ScrollingBoxes2.png"
+          }
+        },
+        "i4": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/duotone_30.png"
+          }
+        }
+      },
+      "block_order": [
+        "i0",
+        "i1",
+        "i2",
+        "i3",
+        "i4"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "usp",
+    "reviews",
+    "recs",
+    "seoslot",
+    "strip"
+  ]
+}

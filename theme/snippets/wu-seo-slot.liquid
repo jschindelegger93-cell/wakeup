@@ -1,0 +1,13 @@
+{%- comment -%}SEO-Textsektion. text: Rich Text aus Metafeld oder Einstellung. Ohne Text nur als Platzhalter sichtbar, wenn show_placeholder an ist.{%- endcomment -%}
+{%- if text != blank -%}
+<section class="seo-slot"><div class="wrap">{% if heading != blank %}<h2>{{ heading | escape }}</h2>{% endif %}<div class="rich seo-slot-text">{{ text }}</div></div></section>
+{%- elsif show_placeholder -%}
+<section class="seo-slot"><div class="wrap">
+  <p class="slot-tag">{{ 'seo.tag' | t }}</p>
+  <h2>{{ heading | escape }}</h2>
+  <div class="seo-slot-cols">
+    <div><h3>{{ 'seo.h1' | t }}</h3><p>{{ 'seo.p1' | t: name: name }}</p></div>
+    <div><h3>{{ 'seo.h2' | t }}</h3><p>{{ 'seo.p2' | t }}</p></div>
+  </div>
+</div></section>
+{%- endif -%}

@@ -1,0 +1,435 @@
+{
+  "sections": {
+    "hero": {
+      "type": "wu-hero",
+      "blocks": {
+        "slide1": {
+          "type": "slide",
+          "settings": {
+            "name": "5+1 Karton",
+            "heading": "Espresso wie im Italien-Urlaub.",
+            "text": "Der Caffè an der Bar in Neapel, der Cappuccino am Hafen in Kalabrien: genau diese Röstungen holen wir direkt aus Italien nach Wien. Such dir fünf Kilo aus, das sechste schenken wir dir.",
+            "btn1": "Karton zusammenstellen",
+            "link1": "/collections/espresso-kaffee-bohnen",
+            "btn2": "Alle Kaffees ansehen",
+            "link2": "/collections/espresso-kaffee",
+            "fact1": "Gratis Versand ab € 89",
+            "fact2": "Lieferung in 1–3 Werktagen",
+            "fact3": "Wiener Familienbetrieb seit 2011",
+            "visual": "karton",
+            "collection": "espresso-kaffee-bohnen"
+          }
+        },
+        "slide2": {
+          "type": "slide",
+          "settings": {
+            "name": "Probierpakete",
+            "heading": "Probierpakete: mehrere Röstungen auf einmal.",
+            "text": "Du weißt noch nicht, welcher Espresso deiner ist? In den Probierpaketen bekommst du mehrere Sorten zu je einem Kilo und findest deinen Favoriten in Ruhe.",
+            "btn1": "Probierpakete ansehen",
+            "link1": "/collections/wake-up-probierpakete",
+            "btn2": "Kaffee-Finder starten",
+            "link2": "/collections/probiersets",
+            "visual": "products",
+            "collection": "wake-up-probierpakete"
+          }
+        },
+        "slide3": {
+          "type": "slide",
+          "settings": {
+            "name": "Maschinen",
+            "heading": "Siebträger mit Einschulung und Werkstatt in Wien.",
+            "text": "Jede Maschine prüfen wir vor dem Versand in unserer Werkstatt. Dazu gibt es eine persönliche Einschulung, im Geschäft, per Telefon oder per Videocall. Im Set mit Mühle sparst du 7 %.",
+            "btn1": "Maschinen ansehen",
+            "link1": "/collections/alle-espressomaschinen",
+            "btn2": "Maschinen-Finder",
+            "link2": "/collections/alle-espressomaschinen",
+            "visual": "products",
+            "collection": "alle-espressomaschinen"
+          }
+        }
+      },
+      "block_order": [
+        "slide1",
+        "slide2",
+        "slide3"
+      ],
+      "settings": {}
+    },
+    "best": {
+      "type": "wu-products",
+      "settings": {
+        "heading": "Die Bestseller",
+        "text": "Was unsere Kundinnen und Kunden am häufigsten nachbestellen.",
+        "collection": "espresso-kaffee-bohnen",
+        "limit": 8,
+        "layout": "rail",
+        "link_label": "Alle Kaffees",
+        "link": "/collections/espresso-kaffee",
+        "first": true
+      }
+    },
+    "trust": {
+      "type": "wu-trust",
+      "blocks": {
+        "t0": {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "title": "Gratis Versand ab € 89",
+            "text": "in Österreich, 1–3 Werktage"
+          }
+        },
+        "t1": {
+          "type": "item",
+          "settings": {
+            "icon": "box",
+            "title": "Eigene Werkstatt in Wien",
+            "text": "Jede Maschine vor Versand geprüft"
+          }
+        },
+        "t2": {
+          "type": "item",
+          "settings": {
+            "icon": "cup",
+            "title": "Persönliche Einschulung",
+            "text": "Im Store, per Telefon oder Videocall"
+          }
+        },
+        "t3": {
+          "type": "item",
+          "settings": {
+            "icon": "tool",
+            "title": "Frisch aus Italien",
+            "text": "Direktimport bis zu 6x pro Jahr"
+          }
+        }
+      },
+      "block_order": [
+        "t0",
+        "t1",
+        "t2",
+        "t3"
+      ],
+      "settings": {
+        "style": "trust"
+      }
+    },
+    "brands": {
+      "type": "wu-brands",
+      "blocks": {
+        "b0": {
+          "type": "brand",
+          "settings": {
+            "asset": "marke-guglielmo.png",
+            "alt": "Guglielmo, Rösterei aus Kalabrien",
+            "link": "/pages/info-guglielmo"
+          }
+        },
+        "b1": {
+          "type": "brand",
+          "settings": {
+            "asset": "marke-kremoso.png",
+            "alt": "Kremoso, Rösterei aus Neapel",
+            "link": "/pages/info-kremoso"
+          }
+        },
+        "b2": {
+          "type": "brand",
+          "settings": {
+            "asset": "marke-escaffe.png",
+            "alt": "Escaffe, Rösterei aus Basilikata",
+            "link": "/pages/die-rosterei-escaffe"
+          }
+        },
+        "b3": {
+          "type": "brand",
+          "settings": {
+            "asset": "marke-ionia.png",
+            "alt": "Ionia, Rösterei aus Sizilien",
+            "link": "/pages/die-roesterei-ionia"
+          }
+        },
+        "b4": {
+          "type": "brand",
+          "settings": {
+            "asset": "marke-trombetta.png",
+            "alt": "Trombetta, Rösterei aus Rom",
+            "link": "/pages/info-trombetta"
+          }
+        },
+        "b5": {
+          "type": "brand",
+          "settings": {
+            "asset": "marke-la-messicana.png",
+            "alt": "La Messicana, Rösterei aus Piacenza",
+            "link": "/pages/info-lamessicana"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5"
+      ],
+      "settings": {
+        "heading": "Top Marken",
+        "link_label": "Alle Marken",
+        "link": "/collections/espresso-kaffee"
+      }
+    },
+    "cats": {
+      "type": "wu-cats",
+      "blocks": {
+        "c0": {
+          "type": "cat",
+          "settings": {
+            "image": "shopify://shop_images/Kaffee.png",
+            "title": "Kaffee",
+            "text": "21 Röstungen in der 1-kg-Packung",
+            "link": "/collections/espresso-kaffee",
+            "dark": true
+          }
+        },
+        "c1": {
+          "type": "cat",
+          "settings": {
+            "image": "shopify://shop_images/Kaffeemaschinen.png",
+            "title": "Espressomaschinen",
+            "text": "Einkreiser bis Hebelmaschine",
+            "link": "/collections/alle-espressomaschinen",
+            "dark": false
+          }
+        },
+        "c2": {
+          "type": "cat",
+          "settings": {
+            "image": "shopify://shop_images/Zubehoer.png",
+            "title": "Mühlen & Sets",
+            "text": "Im Set 7 % sparen",
+            "link": "/collections/alle-espressomaschinen",
+            "dark": false
+          }
+        }
+      },
+      "block_order": [
+        "c0",
+        "c1",
+        "c2"
+      ],
+      "settings": {}
+    },
+    "steps": {
+      "type": "wu-steps",
+      "blocks": {
+        "s0": {
+          "type": "step",
+          "settings": {
+            "title": "Fünf Kilo frei wählen",
+            "text": "Alle Kaffees mit 1-kg-Packung, auch gemischt."
+          }
+        },
+        "s1": {
+          "type": "step",
+          "settings": {
+            "title": "Das sechste Kilo hinzufügen",
+            "text": "Du suchst es selbst aus. Der Rabatt entspricht dem Durchschnittspreis deiner sechs Kilo."
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "title": "Mit einem Klick in den Warenkorb",
+            "text": "Ab € 89 liefern wir versandkostenfrei."
+          }
+        }
+      },
+      "block_order": [
+        "s0",
+        "s1",
+        "s2"
+      ],
+      "settings": {
+        "heading": "So funktioniert 5+1",
+        "btn": "Karton zusammenstellen",
+        "link": "/collections/espresso-kaffee-bohnen",
+        "heading2": "Noch unsicher?",
+        "text2": "Drei kurze Fragen, dann zeigen wir dir die Röstung, die zu deinem Geschmack passt.",
+        "btn2": "Kaffee-Finder starten",
+        "link2": "/collections/probiersets"
+      }
+    },
+    "pakete": {
+      "type": "wu-products",
+      "settings": {
+        "heading": "Probierpakete",
+        "text": "Mehrere Röstungen auf einmal testen und dabei sparen.",
+        "collection": "wake-up-probierpakete",
+        "limit": 4,
+        "layout": "grid"
+      }
+    },
+    "maschinen": {
+      "type": "wu-products",
+      "settings": {
+        "heading": "Maschinen, die bleiben",
+        "text": "Profi-Technik für zu Hause. Geprüft in unserer Werkstatt, mit Einschulung geliefert.",
+        "collection": "alle-espressomaschinen",
+        "limit": 8,
+        "layout": "rail",
+        "link_label": "Alle Maschinen und Mühlen",
+        "link": "/collections/alle-espressomaschinen"
+      }
+    },
+    "family": {
+      "type": "wu-text-facts",
+      "blocks": {
+        "f0": {
+          "type": "fact",
+          "settings": {
+            "icon": "tool",
+            "text": "Maschinenservice für alle bei uns gekauften Geräte"
+          }
+        },
+        "f1": {
+          "type": "fact",
+          "settings": {
+            "icon": "cup",
+            "text": "Mühle meist schon voreingestellt"
+          }
+        },
+        "f2": {
+          "type": "fact",
+          "settings": {
+            "icon": "check",
+            "text": "Offizieller Vertreter von La San Marco Handhebel Maschinen in Wien"
+          }
+        }
+      },
+      "block_order": [
+        "f0",
+        "f1",
+        "f2"
+      ],
+      "settings": {
+        "heading": "Ein Familienbetrieb, der selbst schraubt",
+        "text": "Seit 2011 dreht sich bei uns in Wien alles um Espresso. Gründer Mario Sciurti ist selbst Techniker. Deshalb verkaufen wir nur Maschinen, die wir auch reparieren können und wollen."
+      }
+    },
+    "faq": {
+      "type": "wu-faq",
+      "blocks": {
+        "q0": {
+          "type": "faq",
+          "settings": {
+            "q": "Ab wann ist der Versand gratis?",
+            "a": "<p>Ab € 89 Warenwert in Österreich und ab € 150 nach Deutschland.</p>"
+          }
+        },
+        "q1": {
+          "type": "faq",
+          "settings": {
+            "q": "Wie schnell wird geliefert?",
+            "a": "<p>Kaffee und Zubehör, die du bis 13 Uhr bestellst, gehen meist am selben Werktag raus. Die Lieferung dauert in der Regel 1–3 Werktage.</p>"
+          }
+        },
+        "q2": {
+          "type": "faq",
+          "settings": {
+            "q": "Wie kommt eine Espressomaschine zu mir?",
+            "a": "<p>Sicher auf Palette per Spedition. Vorher prüfen wir sie in unserer Werkstatt.</p>"
+          }
+        },
+        "q3": {
+          "type": "faq",
+          "settings": {
+            "q": "Wie kann ich bezahlen?",
+            "a": "<p>Mit PayPal, Klarna, Kreditkarte, Apple Pay oder eps.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q0",
+        "q1",
+        "q2",
+        "q3"
+      ],
+      "settings": {
+        "heading": "Häufige Fragen"
+      }
+    },
+    "seo": {
+      "type": "wu-seo-text",
+      "settings": {
+        "html": "<h2>Espressomaschinen, Kaffeemühlen &amp; italienischer Espresso online kaufen</h2><p>Wake Up Espressomaschinen ist dein Online-Shop für echten italienischen Espresso zu Hause. Du findest bei uns <a href=\"/collections/alle-espressomaschinen\">Siebträgermaschinen</a> mit Profi-Technik, passende <a href=\"/collections/mahlwerke\">Kaffeemühlen</a> und säurearme Röstungen aus Süditalien. Hinter dem Shop steht ein Wiener Familienbetrieb mit eigener Werkstatt, der sich seit 2011 ganz dem Espresso verschrieben hat. Wir verkaufen nur, wovon wir selbst überzeugt sind, und liefern schnell in ganz Österreich, nach Deutschland und in die EU.</p><h3>Welche Siebträgermaschine passt zu dir?</h3><p>Wir setzen auf Espressomaschinen mit bewährten Profi-Brühgruppen, etwa der E61 von Faema, der Hebelgruppe von La San Marco oder der Technik von La Marzocco. Diese Maschinen sind langlebig, gut reparierbar und machen Espresso wie an der italienischen Bar. Welcher Typ der richtige ist, hängt vor allem davon ab, wie oft du Milchgetränke zubereitest:</p><ul><li><a href=\"/collections/einkreiser-espressomaschinen\">Einkreiser</a> wie die Quickmill Carola Evo oder die 969.coffee Elba Mini Lux: kompakt und unkompliziert, ideal für Espresso-Puristen.</li><li><a href=\"/collections/zweikreiser-espressomaschinen\">Zweikreiser</a> wie die Elba Quattro von 969.coffee: Espresso beziehen und gleichzeitig Milch aufschäumen, perfekt für Cappuccino.</li><li><a href=\"/collections/dual-boiler\">Dualboiler</a> wie die La Marzocco Linea Mini R: zwei getrennte Kessel für exakte Brühtemperatur und kräftigen Dampf.</li><li><a href=\"/collections/hebelmaschinen\">Handhebel-Espressomaschinen</a> wie die La San Marco 20/20 Leva: für uns die schönste Art, Espresso zuzubereiten. Als offizieller Vertreter von La San Marco kennen wir diese Maschinen besonders gut.</li></ul><p>Achte außerdem auf Platzbedarf und Aufheizzeit und darauf, ob du einen Wassertank oder einen Festwasseranschluss nutzen möchtest. Die Unterschiede im Detail erklärt unser Ratgeber <a href=\"/blogs/news\">Einkreiser, Zweikreiser, Dualboiler oder Hebelmaschine?</a></p><h3>Die passende Kaffeemühle für deinen Siebträger</h3><p>Eine Espressomaschine ist nur so gut wie die Mühle daneben. Für zu Hause empfehlen wir seit über zehn Jahren die <a href=\"/collections/eureka\">Eureka Mignon Silenzio</a>. Sie ist stufenlos einstellbar, sehr leise und passt zu jeder Maschine, vom Einkreiser bis zum Dualboiler. Wer aufs Gramm genau dosieren möchte, greift zur <a href=\"/products/mazzer-mini-g\">Mazzer Mini G</a> mit integrierter Waage (Grind-by-Weight). Tipp: Im <a href=\"/collections/espressomaschinensets\">Maschinenset</a> aus Espressomaschine und Mühle sparst du 7 % beim Checkout.</p><h3>Getestet geliefert, persönlich betreut</h3><p><strong>Jede Espressomaschine prüfen wir vor dem Versand in unserer Werkstatt.</strong> Meist ist sogar die Mühle schon eingestellt, wenn die Lieferung bei dir ankommt. Maschinen verschicken wir sicher auf Palette per Spedition. Zu jeder Maschine gehört eine persönliche <a href=\"/pages/einschulungen\">Einschulung</a>, beim Onlinekauf per Telefon oder WhatsApp-Videocall. Einen Barista-Kurs brauchst du danach nicht.</p><p>Auch Jahre später sind wir für dich da: Unser Maschinenservice wartet und repariert alle bei uns gekauften Maschinen, von der Brühgruppen-Dichtung bis zur Pumpe. Firmengründer Mario Sciurti beschäftigt sich seit gut 20 Jahren mit Espresso und ist selbst Techniker. Mehr über <a href=\"/pages/about-us\">uns und unser Team</a>.</p>\n    \n    \n      <h2>Italienischer Espresso aus Süditalien: säurearm und dunkel geröstet</h2><p>Unser <a href=\"/collections/espresso-kaffee\">italienischer Kaffee</a> stammt ausschließlich aus Röstereien in Italien, die meisten davon aus dem Süden. Die Bohnen sind dunkel bis sehr dunkel geröstet und dadurch besonders <strong>säurearm</strong>. Statt Säure schmeckst du Kakao, Haselnuss, dunkle Schokolade, Gewürze und feine Rauchnoten, so wie beim Espresso an der Bar in Neapel oder Kalabrien. Wir bestellen mehrmals im Jahr frisch in Italien nach und trinken zu Hause selbst nichts anderes.</p><h3>Espressobohnen, gemahlener Espresso und Moka-Kaffee</h3><p>Für deine Mühle gibt es <a href=\"/collections/espresso-kaffee-bohnen\">Espressobohnen</a> in 250 g, 500 g und 1 kg. Hast du keine Mühle, nimm <a href=\"/collections/espresso-gemahlen\">gemahlenen Espresso für den Siebträger</a>. Für die Moka-Kanne (Espressokocher) führen wir eine große Auswahl an <a href=\"/collections/moka-gemahlen\">Moka-Kaffee</a>, für Pad-Maschinen Cialde im E.S.E.-Format. Auch entkoffeinierter Espresso ist im Sortiment.</p><h3>Italienische Espresso-Marken, sorgfältig ausgewählt</h3><p>Wir importieren die Röstungen ausgewählter italienischer Röstereien: <a href=\"/collections/guglielmo\">Guglielmo</a> aus Kalabrien, <a href=\"/collections/ionia\">Ionia</a> vom Fuße des Ätna, <a href=\"/collections/escaffe\">Escaffè</a> aus der Basilikata, <a href=\"/collections/kremoso\">Kremoso</a> aus Neapel, <a href=\"/collections/trombetta\">Trombetta</a> aus Rom (seit 1890) und <a href=\"/collections/la-messicana\">La Messicana</a> (seit 1957). Mischungen mit Robusta-Anteil sorgen für dichte Crema und viel Körper, ein hoher Arabica-Anteil schmeckt runder und milder. Du weißt noch nicht, welche Mischung dir schmeckt? Mit unseren <a href=\"/collections/probiersets\">Probiersets</a> testest du mehrere Röstungen auf einmal.</p><h3>Günstiger nachkaufen: 5+1 kg und Kaffee-Abo</h3><p>Wer täglich Espresso trinkt, spart bei uns doppelt. Im 6-kg-Karton zahlst du nur 5 kg. Und mit dem <a href=\"/pages/kaffeeabonnement\">Kaffee-Abo</a> kommt dein Lieblingskaffee automatisch alle 30 Tage, alle drei oder alle sechs Monate, mit Extra-Rabatt und jederzeit kündbar.</p><h3>Barista-Zubehör und Pflege für deine Maschine</h3><p>Tamper, Milchkannen, Knockboxen, Vakuumbehälter sowie Espresso- und <a href=\"/products/cappuccino-tassen\">Cappuccinotassen</a> findest du im <a href=\"/collections/barista-zubehoer-sonstiges\">Barista-Zubehör</a>. Für die Pflege gibt es <a href=\"/collections/reinigung-service\">Reinigungsmittel, Bürsten, Dichtungen und Wasserfilter</a>, damit deine Siebträgermaschine viele Jahre zuverlässig läuft.</p><h3>Schneller Versand nach Österreich und Deutschland</h3><p>Als Kaffee-Online-Shop aus Österreich verschicken wir Kaffee und Zubehör, die du bis 13 Uhr bestellst, meist noch am selben Werktag. Die Lieferzeit beträgt in der Regel 1–3 Werktage. <strong>Versandkostenfrei ab 89 € in Österreich und ab 150 € nach Deutschland.</strong> Du bezahlst bequem mit PayPal, Klarna, Kreditkarte, Apple Pay oder eps und kaufst mit Trusted-Shops-Käuferschutz. Fragen zur richtigen Maschine oder zu deiner Bestellung? <a href=\"/pages/contact\">Ruf uns an oder schreib uns</a>, wir beraten dich gerne persönlich.</p>"
+      }
+    },
+    "seoslot": {
+      "type": "wu-seo-slot",
+      "settings": {
+        "heading": "Italienischer Espresso und Siebträger aus Wien"
+      }
+    },
+    "strip": {
+      "type": "wu-strip",
+      "blocks": {
+        "i0": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/ScrollingBoxes3.png"
+          }
+        },
+        "i1": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/ScrollingBoxes1.png"
+          }
+        },
+        "i2": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/duotone_26.png"
+          }
+        },
+        "i3": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/ScrollingBoxes2.png"
+          }
+        },
+        "i4": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/duotone_30.png"
+          }
+        }
+      },
+      "block_order": [
+        "i0",
+        "i1",
+        "i2",
+        "i3",
+        "i4"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "best",
+    "trust",
+    "brands",
+    "cats",
+    "steps",
+    "pakete",
+    "maschinen",
+    "family",
+    "faq",
+    "seo",
+    "seoslot",
+    "strip"
+  ]
+}
