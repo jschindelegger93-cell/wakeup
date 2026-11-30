@@ -27,7 +27,8 @@
 {"@context":"https://schema.org","@type":"Store","@id":{{ shop.url | append: '/#store' | json }},"name":{{ shop.name | json }},"url":{{ shop.url | json }},"email":{{ shop.email | json }},"telephone":{{ settings.phone | json }},"foundingDate":"2011","priceRange":"€€","address":{"@type":"PostalAddress","streetAddress":{{ settings.street | json }},"postalCode":{{ settings.zip | json }},"addressLocality":{{ settings.city | json }},"addressCountry":"AT"}}
 </script>
 {%- if request.page_type == 'index' -%}
+{%- capture wu_search_target -%}{{ shop.url }}{{ routes.search_url }}?q={% raw %}{search_term_string}{% endraw %}{%- endcapture -%}
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":{{ shop.name | json }},"url":{{ shop.url | json }},"potentialAction":{"@type":"SearchAction","target":{{ shop.url | append: routes.search_url | append: '?q={search_term_string}' | json }},"query-input":"required name=search_term_string"}}
+{"@context":"https://schema.org","@type":"WebSite","name":{{ shop.name | json }},"url":{{ shop.url | json }},"potentialAction":{"@type":"SearchAction","target":{{ wu_search_target | json }},"query-input":"required name=search_term_string"}}
 </script>
 {%- endif -%}

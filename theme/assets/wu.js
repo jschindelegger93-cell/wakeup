@@ -114,7 +114,7 @@
   doc.addEventListener('change', function (ev) { var f = ev.target.closest && ev.target.closest('[data-filters]'); if (!f) return; $$('select', f).forEach(function (s) { if (!s.value) s.disabled = true; }); f.submit(); });
 
   /* Empfehlungen nachladen */
-  (function () { var box = $('[data-recs]'); if (!box || box.children.length) return; fetch(box.getAttribute('data-url')).then(function (r) { return r.text(); }).then(function (h) { var d = doc.createElement('div'); d.innerHTML = h; var n = d.querySelector('[data-recs]'); if (n && n.innerHTML.trim()) box.innerHTML = n.innerHTML; }).catch(function () {}); })();
+  (function () { var box = $('[data-recs]'); if (!box) return; if (box.children.length) { box.classList.add('has'); return; } fetch(box.getAttribute('data-url')).then(function (r) { return r.text(); }).then(function (h) { var d = doc.createElement('div'); d.innerHTML = h; var n = d.querySelector('[data-recs]'); if (n && n.children.length) { box.innerHTML = n.innerHTML; box.classList.add('has'); } }).catch(function () {}); })();
 
   if (cartCount) getCart().catch(function () {});
 })();

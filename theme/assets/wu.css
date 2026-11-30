@@ -952,3 +952,4 @@ form.filters{margin:0 0 0}
 .contact-form label span{display:block;font-weight:600;margin-bottom:4px}
 .page-body{max-width:80ch}
 .page-body img{max-width:100%;height:auto}
+.recs:not(.has){display:none}
