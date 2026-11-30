@@ -1,7 +1,6 @@
 alte Adresse (Shopify);Adresse in der Vorschau;Art
 /products/guglielmo-espresso-classico-aus-kalabrien;/products/guglielmo-espresso-classico-aus-kalabrien/;gleich
 /products/guglielmo-espresso-bar;/products/guglielmo-espresso-bar/;gleich
-/products/kremoso-armonia;/products/kremoso-armonia/;gleich
 /products/guglielmo-caffeteria;/products/guglielmo-caffeteria/;gleich
 /products/guglielmo-extra-bar;/products/guglielmo-extra-bar/;gleich
 /products/guglielmo-bar-5-stelle;/products/guglielmo-bar-5-stelle/;gleich
@@ -76,7 +75,6 @@ alte Adresse (Shopify);Adresse in der Vorschau;Art
 /products/guglielmo-dek-cialde-100-stuck;/products/guglielmo-dek-cialde-100-stuck/;gleich
 /products/guglielmo-dek;/products/guglielmo-dek/;gleich
 /products/escaffe-dark-1kg-bohnen;/products/escaffe-dark-1kg-bohnen/;gleich
-/products/guglielmo-espresso-bar-500g-bohnen;/products/guglielmo-espresso-bar-500g-bohnen/;gleich
 /products/guglielmo-bar-5-stelle-500g-bohnen;/products/guglielmo-bar-5-stelle-500g-bohnen/;gleich
 /products/guglielmo-extra-bar-500g-bohnen;/products/guglielmo-extra-bar-500g-bohnen/;gleich
 /products/guglielmo-caffetteria-500g-bohnen;/products/guglielmo-caffetteria-500g-bohnen/;gleich
@@ -166,3 +164,46 @@ alte Adresse (Shopify);Adresse in der Vorschau;Art
 /policies/refund-policy;/policies/refund-policy/;gleich
 /policies/subscription-policy;/policies/subscription-policy/;gleich
 /policies/shipping-policy;/policies/shipping-policy/;gleich
+/products/trombetta-oro;/products/trombetta-gold/;bestehende Shop-Weiterleitung, neu aufgelöst
+/products/vakuumbehalter;/products/vakuumbehalter-air-scape/;bestehende Shop-Weiterleitung, neu aufgelöst
+/products/vakuumbehalter-airscape;/products/vakuumbehalter-air-scape/;bestehende Shop-Weiterleitung, neu aufgelöst
+/products/tamperstation;/products/tamperstation-joe-frex-classic/;bestehende Shop-Weiterleitung, neu aufgelöst
+/products/tampermatte;/products/tampermatte-joe-frex/;bestehende Shop-Weiterleitung, neu aufgelöst
+/products/sudlade-grounds-pro-cub;/products/sudlade-pro-cub/;bestehende Shop-Weiterleitung, neu aufgelöst
+/products/siebtrager;/products/siebtrager-holz/;bestehende Shop-Weiterleitung, neu aufgelöst
+/products/quickmill-carola;/pages/quickmill/;bestehende Shop-Weiterleitung, neu aufgelöst
+/products/oscar-90;/products/bilt-oscar-90/;bestehende Shop-Weiterleitung, neu aufgelöst
+/products/faema-bruhgruppen-dichtung;/products/faema-siebtraeger-dichtung/;bestehende Shop-Weiterleitung, neu aufgelöst
+/products/blindsieb;/products/blindsieb-faema-e61/;bestehende Shop-Weiterleitung, neu aufgelöst
+/products/bruhgruppen-dusche;/products/bruehgruppen-dusche/;bestehende Shop-Weiterleitung, neu aufgelöst
+/products/faema-siebtrager-dichtung;/products/faema-siebtraeger-dichtung/;bestehende Shop-Weiterleitung, neu aufgelöst
+/products/einfulltrichter-eureka-58;/products/einfuelltrichter-eureka-58/;bestehende Shop-Weiterleitung, neu aufgelöst
+/products/knockbox-edelstahl-mittel;/products/knockbox-joe-frex-edelstahl/;bestehende Shop-Weiterleitung, neu aufgelöst
+/products/kopie-von-969-coffee-elba-gentile-drehhebel;/products/969-coffee-elba-gentile-kipphebel/;bestehende Shop-Weiterleitung, neu aufgelöst
+/products/elba-iv;/products/elba-quattro/;bestehende Shop-Weiterleitung, neu aufgelöst
+/products/maschinenset-quickmill-carola;/collections/espressomaschinensets/;bestehende Shop-Weiterleitung, neu aufgelöst
+/products/maschinenset;/products/maschinenset-elba-mini-lux/;bestehende Shop-Weiterleitung, neu aufgelöst
+/products/maschinenset-elba-iv;/products/maschinenset-elba-quattro/;bestehende Shop-Weiterleitung, neu aufgelöst
+/products/lamarzocco-linea-mini;/products/lamarzocco-linea-mini-r/;bestehende Shop-Weiterleitung, neu aufgelöst
+/products/tamperstation-joe-frex-basic;/products/tamperstation-joe-frex-classic/;bestehende Shop-Weiterleitung, neu aufgelöst
+/collections/bohnen-kaffee;/collections/espresso-kaffee-bohnen/;bestehende Shop-Weiterleitung, neu aufgelöst
+/collections/zubehor-sonstiges;/collections/barista-zubehoer-sonstiges/;bestehende Shop-Weiterleitung, neu aufgelöst
+/collections/zubehor;/collections/espressomaschinen-zubehoer/;bestehende Shop-Weiterleitung, neu aufgelöst
+/products/eureka-mignon-bl;/products/eureka-mignon-15bl/;bestehende Shop-Weiterleitung, neu aufgelöst
+/products/eureka-mignon;/products/eureka-mignon-16cr/;bestehende Shop-Weiterleitung, neu aufgelöst
+/products/kopie-von-eureka-mignon-bl;/products/eureka-mignon-kupfer/;bestehende Shop-Weiterleitung, neu aufgelöst
+/collections/cialde;/collections/cialde-ese-pads/;bestehende Shop-Weiterleitung, neu aufgelöst
+/pages/info_guglielmo;/blogs/ratgeber/roesterei-guglielmo/;bestehende Shop-Weiterleitung, neu aufgelöst
+/pages/info_kremoso;/blogs/ratgeber/roesterei-kremoso/;bestehende Shop-Weiterleitung, neu aufgelöst
+/pages/info_ionia;/blogs/ratgeber/roesterei-ionia/;bestehende Shop-Weiterleitung, neu aufgelöst
+/pages/info_trombetta;/blogs/ratgeber/roesterei-trombetta/;bestehende Shop-Weiterleitung, neu aufgelöst
+/pages/info_lamessicana;/blogs/ratgeber/roesterei-la-messicana/;bestehende Shop-Weiterleitung, neu aufgelöst
+/pages/info_mazzer;/pages/mazzer/;bestehende Shop-Weiterleitung, neu aufgelöst
+/pages/info_lsm;/pages/info-lsm/;bestehende Shop-Weiterleitung, neu aufgelöst
+/pages/info_eureka;/pages/eureka/;bestehende Shop-Weiterleitung, neu aufgelöst
+/pages/info_lamarzocco;/collections/lamarzocco/;bestehende Shop-Weiterleitung, neu aufgelöst
+/pages/info_969;/pages/info-969/;bestehende Shop-Weiterleitung, neu aufgelöst
+/collections/zubehoer-sonstiges;/collections/barista-zubehoer-sonstiges/;bestehende Shop-Weiterleitung, neu aufgelöst
+/collections/zubehoer;/collections/espressomaschinen-zubehoer/;bestehende Shop-Weiterleitung, neu aufgelöst
+/products/ionia-argento-superior-moka;/products/ionia-argento-moka/;bestehende Shop-Weiterleitung, neu aufgelöst
+/products/kopie-von-ionia-argento-superior-moka;/products/ionia-oro-moka/;bestehende Shop-Weiterleitung, neu aufgelöst

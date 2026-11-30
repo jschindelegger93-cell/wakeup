@@ -238,7 +238,7 @@
 
       keep('home-seo', function () { return WU.SC.home && WU.SC.home.html ? '<section class="seo seo-home"><div class="wrap"><div class="rich seo-text seo-cols" id="seo-home-text">' + WU.SC.home.html + '</div><button class="btn ghost sm seo-more" data-act="seo-more" aria-expanded="false" aria-controls="seo-home-text">Weiterlesen</button></div></section>' : ''; }) +
 
-      strip();
+      seoSlot('home') + strip();
   }
   function strip() { return '<section class="strip" aria-label="Eindrücke aus Geschäft und Werkstatt">' + ['ScrollingBoxes3.png', 'ScrollingBoxes1.png', 'duotone_26.png', 'ScrollingBoxes2.png', 'duotone_30.png'].map(function (n) { return '<img src="' + WU.IMG(n) + '" alt="" loading="lazy" width="600" height="600">'; }).join('') + '</section>'; }
   function faq(q, a) { return '<details><summary>' + esc(q) + '</summary><p>' + esc(a) + '</p></details>'; }
@@ -267,17 +267,28 @@
     return list; }
   function vendorsOf(list) { var v = []; list.forEach(function (c) { if (v.indexOf(c.vendor) < 0) v.push(c.vendor); }); return v.sort(); }
   function listing(list, total, word) { return '<p class="count">' + list.length + (total !== list.length ? ' von ' + total : '') + ' ' + word + '</p>' + (list.length ? '<div class="grid">' + list.map(card).join('') + '</div>' : '<div class="empty">Zu dieser Auswahl gibt es nichts.<br><br><button class="btn sm" data-act="f-reset">Filter zurücksetzen</button></div>'); }
-  function seoText(id, key) { return keep(id, function () { var c = WU.SC.cols && WU.SC.cols[key]; return c && c.html ? '<section class="seo"><div class="wrap"><div class="rich seo-text">' + c.html + '</div></div></section>' : ''; }); }
+  /* SEO-Platzhalter: eigene Textsektion je Startseite, Kollektion und Produkt.
+     In Shopify: Section „SEO-Text“, Inhalt aus Metafeld custom.seo_text (Rich Text). Solange das Metafeld leer ist, bleibt die Section ausgeblendet. */
+  function seoSlot(kind, name) {
+    var n = esc(name || 'Wake Up Espressomaschinen');
+    var h2 = kind === 'product' ? 'Mehr über ' + n : kind === 'collection' ? n + ': gut zu wissen' : 'Italienischer Espresso und Siebträger aus Wien';
+    return '<section class="seo-slot" data-shopify-section="seo-text" data-shopify-source="' + (kind === 'home' ? 'section.settings.text' : kind + '.metafields.custom.seo_text') + '"><div class="wrap">' +
+      '<p class="slot-tag">SEO-Platzhalter</p><h2>' + h2 + '</h2><div class="seo-slot-cols">' +
+      '<div><h3>Platzhalter-Überschrift 1</h3><p>Hier steht später ein SEO-Text zu ' + n + '. Der Absatz beantwortet die wichtigste Suchanfrage in zwei bis drei Sätzen und verlinkt auf passende Kollektionen, Ratgeber und Produkte.</p></div>' +
+      '<div><h3>Platzhalter-Überschrift 2</h3><p>Ein zweiter Absatz vertieft das Thema, zum Beispiel Zubereitung, Herkunft oder Unterschiede zu ähnlichen Produkten. Der Text wird in Shopify gepflegt und erscheint hier automatisch.</p></div>' +
+      '</div></div></section>';
+  }
+  function seoText(id, key, name) { return keep(id, function () { var c = WU.SC.cols && WU.SC.cols[key]; return c && c.html ? '<section class="seo"><div class="wrap"><div class="rich seo-text">' + c.html + '</div></div></section>' : ''; }) + seoSlot('collection', name); }
   function kollektion(h) {
     var c = WU.COLS && WU.COLS[h]; if (!c) return head('Nicht gefunden', 'Diese Kategorie gibt es hier nicht') + '<div class="wrap" style="padding-bottom:64px"><a class="btn" href="#/sortiment">Zum Sortiment</a></div>';
     var all = c.h.map(WU.byHandle).filter(Boolean), vs = vendorsOf(all), list = sorted(all.filter(function (p) { return !filt.vendor || p.vendor === filt.vendor; }));
-    return head(c.t, c.h1, '', 1) + '<div class="wrap" style="padding-bottom:48px"><div class="filters">' + (vs.length > 1 ? sel('vendor', 'Marke', [['', 'Alle Marken']].concat(vs.map(function (v) { return [v, v]; }))) : '') + sel('sort', 'Sortieren', SORTS) + '</div>' + listing(list, all.length, 'Produkte') + '</div>' + seoText('col-seo', h);
+    return head(c.t, c.h1, '', 1) + '<div class="wrap" style="padding-bottom:48px"><div class="filters">' + (vs.length > 1 ? sel('vendor', 'Marke', [['', 'Alle Marken']].concat(vs.map(function (v) { return [v, v]; }))) : '') + sel('sort', 'Sortieren', SORTS) + '</div>' + listing(list, all.length, 'Produkte') + '</div>' + seoText('col-seo', h, c.t);
   }
   function kaffee() {
     var all = allCoffee(), list = sorted(coffeeList());
     return head('Kaffee', 'Italienische Kaffeebohnen und Espresso', 'Italienischer Kaffee direkt importiert von sechs ausgewählten Röstereien: Säurearme Mischungen von mittlerer bis dunkler Röstung. Ganze Bohnen, gemahlen für den Siebträger und die Mokkakanne, als E.S.E. Pads und im Probierpaket.', 1) +
       '<div class="wrap" style="padding-bottom:48px"><div class="filters">' + sel('format', 'Format', [['', 'Alle Formate']].concat(FORMATS.map(function (f) { return [f, f]; }))) + sel('vendor', 'Rösterei', [['', 'Alle Röstereien']].concat(vendorsOf(all).map(function (v) { return [v, v]; }))) + sel('sort', 'Sortieren', SORTS.concat([['int', 'Kräftigste zuerst']])) + '</div>' +
-      listing(list, all.length, 'Kaffees') + '</div>' + seoText('col-seo', 'kaffee');
+      listing(list, all.length, 'Kaffees') + '</div>' + seoText('col-seo', 'kaffee', 'Kaffee');
   }
 
   /* ---------- Gesamtes Sortiment (live aus dem Shop) ---------- */
@@ -306,7 +317,7 @@
     var types = []; WU.all.forEach(function (p) { var x = typeOf(p); if (types.indexOf(x) < 0) types.push(x); });
     var list = sorted(WU.all.filter(function (p) { return (!filt.type || typeOf(p) === filt.type) && (!filt.vendor || p.vendor === filt.vendor); }));
     return head('Sortiment', 'Kaffee, Maschinen und Kaffeezubehör', 'Alle ' + WU.all.length + ' Produkte aus unserem Geschäft in Wien: italienische Kaffeebohnen, Siebträgermaschinen, Mühlen, Kaffeezubehör für Baristas, Reinigung und Ersatzteile.', 1) +
-      '<div class="wrap" style="padding-bottom:64px"><div class="filters">' + sel('type', 'Kategorie', [['', 'Alle Kategorien']].concat(types.map(function (x) { return [x, x]; }))) + sel('vendor', 'Marke', [['', 'Alle Marken']].concat(vendorsOf(WU.all).map(function (v) { return [v, v]; }))) + sel('sort', 'Sortieren', SORTS) + '</div>' + listing(list, WU.all.length, 'Produkte') + '</div>' + seoText('col-seo', 'sortiment');
+      '<div class="wrap" style="padding-bottom:64px"><div class="filters">' + sel('type', 'Kategorie', [['', 'Alle Kategorien']].concat(types.map(function (x) { return [x, x]; }))) + sel('vendor', 'Marke', [['', 'Alle Marken']].concat(vendorsOf(WU.all).map(function (v) { return [v, v]; }))) + sel('sort', 'Sortieren', SORTS) + '</div>' + listing(list, WU.all.length, 'Produkte') + '</div>' + seoText('col-seo', 'sortiment', 'Sortiment');
   }
 
   /* ---------- Maschinen ---------- */
@@ -318,7 +329,7 @@
     return head('Maschinen & Mühlen', 'Siebträgermaschinen und Espressomaschinen', 'Kaffeemaschinen mit Siebträger für Barista-Espresso zu Hause, dazu die passende Mühle. Jede Espressomaschine prüfen wir vor dem Versand in unserer Wiener Werkstatt. Im Geschäft kannst du alle Maschinen ausprobieren.', 1) +
       '<div class="wrap">' + group('maschine', 'Espressomaschinen', 'Vom kompakten Einkreiser bis zur Hebelmaschine.') +
       group('set', 'Maschine und Mühle im Set', 'Im Set sparst du 7 % beim Checkout.') +
-      group('muehle', 'Kaffeemühlen', 'Die Maschine ist nur so gut wie die Mühle daneben.') + '<p style="padding-bottom:48px"><a class="btn ghost" href="#/maschinen-finder">Unsicher? Zum Maschinen-Finder</a></p></div>' + seoText('col-seo', 'maschinen');
+      group('muehle', 'Kaffeemühlen', 'Die Maschine ist nur so gut wie die Mühle daneben.') + '<p style="padding-bottom:48px"><a class="btn ghost" href="#/maschinen-finder">Unsicher? Zum Maschinen-Finder</a></p></div>' + seoText('col-seo', 'maschinen', 'Espressomaschinen und Mühlen');
   }
 
   /* ---------- Produktseite ---------- */
@@ -340,7 +351,7 @@
           '<div><div class="rs-head">' + (x.roaster.logo ? '<img src="' + esc(x.roaster.logo) + '&width=240" alt="Logo ' + esc(x.roaster.name) + '" loading="lazy" width="120" height="120">' : '') + '<div><p class="eye">Die Rösterei</p><h2>' + esc(x.roaster.name) + '</h2>' + (x.roaster.claim ? '<p class="rs-claim">' + esc(x.roaster.claim) + '</p>' : '') + '</div></div>' +
           (x.roaster.facts.length ? '<dl class="rs-facts">' + x.roaster.facts.map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd></div>'; }).join('') + '</dl>' : '') + '<div class="rich">' + x.roaster.story + '</div>' +
           '<p class="rs-links">' + (has ? '<a class="btn ghost sm" href="#/ratgeber/' + slug + '">Mehr über ' + esc(x.roaster.name) + '</a>' : '') + (WU.COLS && WU.COLS[x.roaster.name.toLowerCase().replace(/\s+/g, '-')] ? '<a class="btn ghost sm" href="#/c/' + x.roaster.name.toLowerCase().replace(/\s+/g, '-') + '">Alle Kaffees von ' + esc(x.roaster.name) + '</a>' : '') + '</p></div></div></section>'; }
-      if (x.reviews.length) h += '<section class="sec band" id="bewertungen"><div class="wrap"><div class="rev-head"><h2>Bewertungen</h2><p>' + stars(x.rating.value) + '<b>' + String(x.rating.value.toFixed(1)).replace('.', ',') + ' von 5</b> aus ' + x.rating.count + ' Bewertungen</p></div><div class="revs">' + x.reviews.map(function (r, ri) {
+      if (x.reviews.length) h += '<section class="sec band" id="bewertungen" data-shopify-app="loox" data-shopify-block="loox-reviews"><div class="wrap"><div class="rev-head"><h2>Bewertungen</h2><p>' + stars(x.rating.value) + '<b>' + String(x.rating.value.toFixed(1)).replace('.', ',') + ' von 5</b> aus ' + x.rating.count + ' Bewertungen</p></div><div class="revs">' + x.reviews.map(function (r, ri) {
         return (ri === 6 ? '</div><details class="rev-more"><summary>Alle ' + x.reviews.length + ' Bewertungen anzeigen</summary><div class="revs">' : '') + '<article class="rev">' + stars(r.rating) + (r.text ? '<p>' + esc(r.text) + '</p>' : '') + (r.img ? '<img src="' + esc(r.img) + '" alt="Kundenfoto von ' + esc(r.name) + '" loading="lazy" width="320" height="320">' : '') + '<footer><b>' + esc(r.name) + '</b>' + (r.verified ? '<span>Verifizierter Kauf</span>' : '') + (r.date ? '<time datetime="' + r.date + '">' + dateDe(r.date) + '</time>' : '') + '</footer></article>'; }).join('') + '</div>' + (x.reviews.length > 6 ? '</details>' : '') + '</div></section>';
       return h;
     });
@@ -364,7 +375,7 @@
       : KT.indexOf(p.type) >= 0 ? WU.others.filter(function (o) { return o.handle !== p.handle && KT.indexOf(o.type) >= 0; }).sort(function (a, b) { return (b.vendor === p.vendor) - (a.vendor === p.vendor) || (b.type === p.type) - (a.type === p.type); }).slice(0, 4)
       : WU.others.filter(function (o) { return o.handle !== p.handle && (p.kind === 'maschine' ? o.kind === 'muehle' || o.kind === 'set' : o.kind === p.kind || o.kind === 'maschine'); }).slice(0, 4);
     if (!list.length) return '';
-    return '<div class="wrap recs"><h2>Empfehlungen für dich</h2><p style="margin:8px 0 24px;color:var(--mut)">Das Beste aus Italien. <b style="color:var(--ink)">Immer frisch!</b></p><div class="grid">' + list.map(card).join('') + '</div></div>';
+    return '<div class="wrap recs" data-shopify-app="search-and-discovery" data-shopify-block="product-recommendations"><h2>Empfehlungen für dich</h2><p style="margin:8px 0 24px;color:var(--mut)">Das Beste aus Italien. <b style="color:var(--ink)">Immer frisch!</b></p><div class="grid">' + list.map(card).join('') + '</div></div>';
   }
   /* Vollständige Beschreibung und alle Bilder live aus dem Shop (Netlify Function) */
   var fullCache = {};
@@ -397,7 +408,7 @@
     var isC = p.kind === 'kaffee';
     if (pdp.h !== h) { pdp = { h: h, id: p.id, qty: 1 }; }
     var v = variant(pdp.id) || variant(p.id);
-    var opts = isC ? '<div class="opts">' +
+    var opts = isC ? '<div class="opts" data-shopify-app="kaching-bundles" data-shopify-block="kaching-bundle-deal">' +
       '<button class="opt' + (pdp.id === p.id ? ' on' : '') + '" data-act="opt" data-id="' + p.id + '"><div><b>1 kg Bohnen</b><span>' + eur(p.price) + ' pro kg</span></div><strong>' + eur(p.price) + '</strong></button>' +
       '<button class="opt' + (pdp.id === p.kartonId ? ' on' : '') + '" data-act="opt" data-id="' + p.kartonId + '"><div><b>Karton mit 6 kg</b><span>5+1 kg gratis, ' + eur(p.price * 5 / 6) + ' pro kg</span></div><strong>' + eur(p.price * 5) + '</strong></button></div>' : (p.variants && p.variants.length > 1 ? '<div class="opts">' + p.variants.map(function (x) { return '<button class="opt' + (pdp.id === x.id ? ' on' : '') + '" data-act="opt" data-id="' + x.id + '"' + (x.available ? '' : ' disabled') + '><div><b>' + esc(x.title) + '</b>' + (x.available ? '' : '<span>Ausverkauft</span>') + '</div><strong>' + eur(x.price) + '</strong></button>'; }).join('') + '</div>' : '');
     function seg(n, max) { var h = ''; for (var s = 0; s < max; s++) h += '<i' + (s < n ? ' class="on"' : '') + '></i>'; return '<span class="seg" role="img" aria-label="' + n + ' von ' + max + '">' + h + '</span>'; }
@@ -405,7 +416,7 @@
     var ar = isC ? p.arabica : p.ar, rg = p.rg || (isC ? [p.roast, ''] : null), bi = p.bi || (isC ? [p.bitter, ''] : null), it = isC ? p.intensity : p.it;
     var profile = (ar != null || rg || it) ? '<div class="profile">' + (ar != null ? '<div><div class="blend-l"><span><b>' + ar + ' %</b> Arabica</span>' + (ar < 100 ? '<span><b>' + (100 - ar) + ' %</b> Robusta</span>' : '') + '</div><div class="blend"><b style="width:' + ar + '%"></b></div></div>' : '') +
       (rg ? srow('Röstgrad', rg[0], 5, rg[1]) : '') + (bi ? srow('Bitterstoffe', bi[0], 5, bi[1]) : '') + (it ? srow('Intensität', it, 10, it + ' / 10') : '') + '</div>' : '';
-    var staffel = isC && p.kartonId ? '<table class="staffel"><thead><tr><th>Anzahl</th><th>Stückpreis</th></tr></thead><tbody><tr><td>1 – 5 Packungen</td><td>' + eur(p.price) + '</td></tr><tr><td>ab 6 Packungen</td><td>' + eur(p.price * 5 / 6) + '</td></tr></tbody></table>' : '';
+    var staffel = isC && p.kartonId ? '<table class="staffel" data-shopify-app="kaching-bundles" data-shopify-block="kaching-bundle-deal"><thead><tr><th>Anzahl</th><th>Stückpreis</th></tr></thead><tbody><tr><td>1 – 5 Packungen</td><td>' + eur(p.price) + '</td></tr><tr><td>ab 6 Packungen</td><td>' + eur(p.price * 5 / 6) + '</td></tr></tbody></table>' : '';
     var isCoffeeType = isC || crumbOf(p)[0] === 'Kaffee';
     var acc = '<div class="acc">' +
       '<details><summary>Versand &amp; Lieferung</summary><p>Wir verschicken in der Regel am gleichen Tag, von Montag bis Samstag. Je nach Adresse ist dein Paket in 1 bis 3 Werktagen bei dir. In Österreich ist der Versand ab € 89 Warenwert kostenlos, darunter kostet er € 4,99.</p><p><a href="#/seite/versand-rabatte">Alle Versandkosten und Länder</a></p></details>' +
@@ -426,7 +437,7 @@
       bullets(p) + acc +
       (p.kd ? '' : '<div class="pdp-text rich" id="full">' + ((WU.BODY && WU.BODY[p.handle]) || (p.text ? '<h2>Beschreibung</h2><p>' + esc(p.text) + '</p>' : '')) + '</div>') +
       more(p) + '</div></div>' +
-      '<section class="usp-band"><div class="wrap">' + uspBar() + '</div></section>' + pdpStatic(p) + similar(p) + strip() +
+      '<section class="usp-band"><div class="wrap">' + uspBar() + '</div></section>' + pdpStatic(p) + similar(p) + seoSlot('product', p.title) + strip() +
       '<div class="sticky-buy"><span class="price">' + eur(v.price) + '</span><button class="btn" data-act="add-pdp">' + label + '</button></div>';
   }
 

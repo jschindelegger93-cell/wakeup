@@ -346,6 +346,19 @@ write(path.join(OUT, 'robots.txt'), PREVIEW ? 'User-agent: *\nDisallow: /\n' : '
     if (tg === clean + '/') { csv.push(clean + ';' + tg + ';gleich'); return; }
     lines.push(clean + '  ' + tg + '  301'); lines.push(clean + '/  ' + tg + '  301'); csv.push(clean + ';' + tg + ';Weiterleitung 301'); });
   lines.push('/collections/all  /collections/alle/  301', '/collections/all/  /collections/alle/  301', '/collections  /collections/alle/  301', '/collections/  /collections/alle/  301', '/blogs/news/*  /blogs/ratgeber/  301', '/pages/5-1  /pages/5plus1/  301');
+  // Weiterleitungen, die im Shop schon bestehen (Stand Admin-API): Ketten auflösen und auf die neue Struktur führen
+  const SR = JSON.parse(read(path.join(SHOPDATA, 'redirects.json'))), srMap = new Map(SR), shopCsv = ['Redirect from,Redirect to'], noTarget = [];
+  const fin = u => { let n = 0; while (srMap.has(u) && n++ < 6) u = srMap.get(u); return u; };
+  SR.forEach(([from]) => { const end = fin(from); let tg = target(end);
+    if (!tg || !have.has(tg)) { noTarget.push(from + ' -> ' + end); tg = /^\/products\/maschinenset/.test(from) ? '/collections/espressomaschinensets/' : /quickmill/.test(from) ? '/pages/quickmill/' : /^\/products\//.test(from) ? '/collections/alle/' : /^\/collections\//.test(from) ? '/collections/alle/' : '/'; }
+    if (from === '/collections/kaffee') return; // ist in der neuen Struktur eine echte Seite
+    lines.push(from + '  ' + tg + '  301', from + '/  ' + tg + '  301'); csv.push(from + ';' + tg + ';bestehende Shop-Weiterleitung, neu aufgelöst'); });
+  // In der Vorschau gibt es weder Suche noch Warenkorb-Seite (kommen in Shopify vom System)
+  lines.push('/search  /collections/alle/  302', '/cart  /collections/alle/  302', '/account  /  302', '/account/*  /  302');
+  // Shopify-Importdatei (Onlineshop > Navigation > URL-Weiterleitungen > Importieren): alle Adressen, die sich ändern
+  csv.slice(1).forEach(l => { const [from, to, art] = l.split(';'); if (art !== 'gleich' && from !== to.replace(/\/$/, '')) shopCsv.push(from + ',' + (to === '/' ? '/' : to.replace(/\/$/, ''))); });
+  write(path.join(ROOT, 'docs', 'shopify-redirects.csv'), [...new Set(shopCsv)].join('\n') + '\n');
+  if (noTarget.length) console.log('Shop-Weiterleitungen ohne aktives Ziel (Entwurf im Shop), Ersatz gesetzt:', noTarget.join(' | '));
   write(path.join(OUT, '_redirects'), '# Alle Adressen aus der Shopify-Sitemap, die hier anders heißen\n' + [...new Set(lines)].join('\n') + '\n');
   write(path.join(ROOT, 'docs', 'adressen-shopify-vorschau.csv'), csv.join('\n') + '\n');
   console.log('Shop-Sitemap:', SM.length, 'Adressen |', csv.filter(l => /;gleich$/.test(l)).length, 'gleich |', csv.filter(l => /301$/.test(l)).length, 'weitergeleitet | offen:', open.length, open.join(' ')); }
