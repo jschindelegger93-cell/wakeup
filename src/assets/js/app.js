@@ -166,7 +166,7 @@
     return '<div class="slots">' + h + '</div>';
   }
   function head(crumb, title, text, list) {
-    return '<div class="wrap page-head' + (list ? ' ph-list' : '') + '"><p class="crumbs"><a href="#/">Start</a> / ' + esc(crumb) + '</p><h1>' + esc(title) + '</h1>' + (text ? '<p>' + esc(text) + '</p>' : '') + '</div>';
+    return '<div class="wrap page-head' + (list ? ' ph-list' : '') + '"><p class="crumbs"><a href="#/">Start</a> / ' + esc(crumb) + '</p><h1>' + esc(title).replace('&lt;mark class=&quot;mk&quot;&gt;', '<mark class="mk">').replace('&lt;/mark&gt;', '</mark>') + '</h1>' + (text ? '<p>' + esc(text) + '</p>' : '') + '</div>';
   }
 
   /* ---------- Startseite ---------- */
@@ -468,7 +468,7 @@
   }
   function builder() {
     var vendors = []; WU.coffees.forEach(function (c) { if (vendors.indexOf(c.vendor) < 0) vendors.push(c.vendor); });
-    return head('5+1 Karton', 'Fünf Kilo wählen, das sechste gratis', 'Leg sechs Kaffees in deinen Karton, quer über alle Röstereien. Bezahlt werden fünf: Das sechste Kilo ist gratis, der Rabatt entspricht dem Durchschnittspreis deiner sechs Kaffees.') +
+    return head('5+1 Karton', 'Fünf Kilo wählen, <mark class="mk">das sechste gratis</mark>', 'Leg sechs Kaffees in deinen Karton, quer über alle Röstereien. Bezahlt werden fünf: Das sechste Kilo ist gratis, der Rabatt entspricht dem Durchschnittspreis deiner sechs Kaffees.') +
       '<div class="wrap"><div class="tools"><button class="tool' + (!filt.bv ? ' on' : '') + '" data-act="b-vendor" data-v="">Alle Röstereien</button>' +
       vendors.map(function (v) { return '<button class="tool' + (filt.bv === v ? ' on' : '') + '" data-act="b-vendor" data-v="' + esc(v) + '">' + esc(v) + '</button>'; }).join('') + '</div>' +
       '<div class="builder"><div class="grid" id="b-grid">' + builderGrid() + '</div><aside class="builder-side" id="b-side">' + builderSide() + '</aside></div></div>';
