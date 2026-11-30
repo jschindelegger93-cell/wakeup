@@ -270,6 +270,7 @@
   /* SEO-Platzhalter: eigene Textsektion je Startseite, Kollektion und Produkt.
      In Shopify: Section „SEO-Text“, Inhalt aus Metafeld custom.seo_text (Rich Text). Solange das Metafeld leer ist, bleibt die Section ausgeblendet. */
   function seoSlot(kind, name) {
+    if (!WU.SHOW_SEO_SLOT) return ''; /* Platzhalter sind ausgeblendet. Zum Planen: WU.SHOW_SEO_SLOT = true */
     var n = esc(name || 'Wake Up Espressomaschinen');
     var h2 = kind === 'product' ? 'Mehr über ' + n : kind === 'collection' ? n + ': gut zu wissen' : 'Italienischer Espresso und Siebträger aus Wien';
     return '<section class="seo-slot" data-shopify-section="seo-text" data-shopify-source="' + (kind === 'home' ? 'section.settings.text' : kind + '.metafields.custom.seo_text') + '"><div class="wrap">' +
