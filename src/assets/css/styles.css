@@ -932,3 +932,5 @@ a.rate{margin-top:10px;min-height:32px}a.rate span:last-child{text-decoration:un
 .seo-slot h3{font-size:1.0625rem;margin-bottom:8px}
 .seo-slot p{color:#4a3a30;max-width:60ch}
 @media (max-width:759px){.seo-slot-cols{grid-template-columns:minmax(0,1fr)}}
+/* Mobiles Menü: große Kachel quadratisch, damit das Bild nicht abgeschnitten wird */
+@media (max-width:899px){.mhero{aspect-ratio:1/1}.mhero img{object-position:50% 50%}}

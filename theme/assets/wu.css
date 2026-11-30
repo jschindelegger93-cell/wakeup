@@ -962,3 +962,5 @@ form.filters{margin:0 0 0}
 .seg.seg10 i{width:18px}
 .srow{grid-template-columns:minmax(110px,38%) minmax(0,1fr) auto}
 @media (max-width:420px){.seg i,.kd-bar i{width:30px}.seg.seg10 i{width:13px}}
+/* Mobiles Menü: große Kachel quadratisch, damit das Bild nicht abgeschnitten wird */
+@media (max-width:899px){.mhero{aspect-ratio:1/1}.mhero img{object-position:50% 50%}}
